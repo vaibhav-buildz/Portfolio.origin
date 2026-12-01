@@ -13,7 +13,6 @@ class TerminalResume {
 
     // New properties for themes and game
     this.currentTheme = localStorage.getItem("theme") || "default";
-    this.projects = [];
     this.skills = {};
     this.fileSystem = {};
     this.gameActive = false;
@@ -28,7 +27,6 @@ class TerminalResume {
     this.themeToggle = document.getElementById("theme-toggle");
 
     this.setupEventListeners();
-    this.loadProjects();
     this.loadSkills();
     this.setupFileSystem();
     this.init();
@@ -206,6 +204,7 @@ class TerminalResume {
       "skills",
       "experience",
       "education",
+      "certificates",
       "contact",
       "clear",
       "projects",
@@ -465,6 +464,9 @@ class TerminalResume {
       case "education":
         this.showEducation(outputElement);
         break;
+      case "certificates":
+        this.showCertificates(outputElement);
+        break;
       case "skills":
         this.showSkills(outputElement);
         break;
@@ -485,7 +487,7 @@ class TerminalResume {
         this.initGame();
         break;
       case "pdf":
-        this.generatePDF();
+        this.downloadResume(outputElement);
         break;
       case "linkedin-cover":
         this.generateLinkedInCover(outputElement);
@@ -539,7 +541,7 @@ class TerminalResume {
         "#888888"
       ) +
       this.wrapWithColor(
-        "         Software Engineer • Bug Bounty Hunter\n",
+        "         Full-Stack Developer\n",
         "#666666"
       ) +
       this.wrapWithColor(divider + "\n\n", "#555555") +
@@ -576,6 +578,9 @@ class TerminalResume {
       this.wrapWithColor("• education", "#98fb98") +
       "  " +
       this.wrapWithColor("View my educational background\n", "#ffffff") +
+      this.wrapWithColor("• certificates", "#98fb98") +
+      " - " +
+      this.wrapWithColor("List certificates and open available PDFs\n", "#ffffff") +
       this.wrapWithColor("• contact", "#98fb98") +
       "    " +
       this.wrapWithColor("Get my contact information\n", "#ffffff") +
@@ -644,69 +649,13 @@ class TerminalResume {
   }
 
   showAbout(outputElement = this.output) {
-    const about = `<span style="color: #ff8c00; font-weight: bold;">✨ About Me</span>
-
-${this.wrapWithColor(
-      "┌─────────────────────────────────────────────────────────┐",
-      "#ff8c00"
-    )}
-${this.wrapWithColor("│", "#ff8c00")} ${this.wrapWithColor(
-      "Passionate IT student who loves building and breaking things",
-      "#ffffff"
-    )}
-${this.wrapWithColor("│", "#ff8c00")} ${this.wrapWithColor(
-      "in the best way possible.",
-      "#ffffff"
-    )}
-${this.wrapWithColor(
-      "└─────────────────────────────────────────────────────────┘",
-      "#ff8c00"
-    )}
-
-${this.wrapWithColor("⚡ The Builder", "#ff8c00")}
-${this.wrapWithColor(
-      "   Crafting clean, functional web experiences as a Full Stack",
-      "#ffffff"
-    )}
-${this.wrapWithColor("   Developer. Turning complex problems into elegant APIs & UIs.", "#ff8c00")}
-
-${this.wrapWithColor("⚡ The Hacker", "#ff8c00")}
-${this.wrapWithColor(
-      "   Bug Bounty Hunter digging into web apps for vulnerabilities.",
-      "#ffffff"
-    )}
-${this.wrapWithColor(
-      "   Sharpening my eye for detail and thinking like an attacker.",
-      "#ffffff"
-    )}
-
-${this.wrapWithColor("⚡ The Learner", "#ff8c00")}
-${this.wrapWithColor(
-      "   Diving deep into Cybersecurity, CTF challenges, and open source.",
-      "#ffffff"
-    )}
-${this.wrapWithColor("   Leveling up my skills one project at a time.", "#ffffff")}
-
-${this.wrapWithColor(
-      "╭───────────────────────────────────────────────────────╮",
-      "#ff8c00"
-    )}
-${this.wrapWithColor("│", "#ff8c00")} ${this.wrapWithColor(
-      '"I don\'t just write code - I understand, test, and secure it."',
-      "#ffffff"
-    )} ${this.wrapWithColor("│", "#ff8c00")}
-${this.wrapWithColor(
-      "╰───────────────────────────────────────────────────────╯",
-      "#ff8c00"
-    )}`;
-
-    const aboutDiv = document.createElement("div");
-    aboutDiv.innerHTML = about;
-    outputElement.appendChild(aboutDiv);
-    this.scrollToBottom(outputElement.closest(".terminal-content"));
+    this.printToOutput(
+      outputElement,
+      "I'm Vaibhav Yadav, a full-stack developer and final-year B.Tech Information Technology student in Greater Noida. I build and ship web applications with Next.js, React, TypeScript, Node.js, Python/FastAPI, and PostgreSQL. My projects include Techmon, FormSetu, and Blazion. I also practice web security and bug bounty hunting.",
+      "info"
+    );
   }
 
-  // Helper method to wrap text with color
   wrapWithColor(text, color) {
     return `<span style="color: ${color}">${text}</span>`;
   }
@@ -778,216 +727,70 @@ ${this.wrapWithColor(
   }
 
   showExperience(outputElement = this.output) {
-    const experience = `<span style="color: #ffff00; font-weight: bold;">💼 My Professional Journey</span>
-
-<span style="color: #00ffff;">2026 - Present | Bug Bounty Hunting</span>
-${this.wrapWithColor(
-      "Offensive security and Zero-day hunting",
-      "#98fb98"
-    )}
-
-• ${this.wrapWithColor("Active Hunter", "#ffa07a")} - ${this.wrapWithColor(
-      "Uncovering critical vulnerabilities across various global platforms.",
-      "#ffffff"
-    )}
-• ${this.wrapWithColor(
-      "Security Research",
-      "#ffa07a"
-    )} - ${this.wrapWithColor(
-      "Turning deep cybersecurity knowledge into actionable defense strategies.",
-      "#ffffff"
-    )}
-
-<span style="color: #00ffff;">2025 | Ventured into Cybersecurity</span>
-${this.wrapWithColor(
-      "Ethical hacking and vulnerability assessment",
-      "#98fb98"
-    )}
-
-• ${this.wrapWithColor("Certified Ethical Hacker", "#ffa07a")} - ${this.wrapWithColor(
-      "Developed a hacker's mindset to secure application perimeters.",
-      "#ffffff"
-    )}
-• ${this.wrapWithColor("Pen-testing", "#ffa07a")} - ${this.wrapWithColor(
-      "Hands-on experience in uncovering and patching security loopholes.",
-      "#ffffff"
-    )}
-
-<span style="color: #00ffff;">2024 | Embraced Full-Stack Development</span>
-${this.wrapWithColor(
-      "Production-ready applications and modern web frameworks",
-      "#98fb98"
-    )}
-
-• ${this.wrapWithColor("Fullstack Apps", "#ffa07a")} - ${this.wrapWithColor(
-      "Crafting immersive user experiences with scalable backend architectures.",
-      "#ffffff"
-    )}
-• ${this.wrapWithColor("Modern Frameworks", "#ffa07a")} - ${this.wrapWithColor(
-      "Mastered React, Node.js, and cloud ecosystems for high-performance systems.",
-      "#ffffff"
-    )}
-
-<span style="color: #00ffff;">2023 | Started Engineering Journey</span>
-${this.wrapWithColor(
-      "Computer science fundamentals and software architecture",
-      "#98fb98"
-    )}
-
-• ${this.wrapWithColor("Groundwork", "#ffa07a")} - ${this.wrapWithColor(
-      "Understanding digital systems and how they operate under the hood.",
-      "#ffffff"
-    )}
-• ${this.wrapWithColor("Architecture", "#ffa07a")} - ${this.wrapWithColor(
-      "Focus on building robust software foundations and data structures.",
-      "#ffffff"
-    )}
-
-${this.wrapWithColor("Technologies used:", "#00ffff")} ${this.wrapWithColor(
-      "Python, React, Node.js, TypeScript, Google Cloud, Ethical Hacking Tools, Git, Docker",
-      "#87cefa"
-    )}`;
-
-    const experienceDiv = document.createElement("div");
-    experienceDiv.innerHTML = experience;
-    outputElement.appendChild(experienceDiv);
-    this.scrollToBottom(outputElement.closest(".terminal-content"));
+    this.printToOutput(
+      outputElement,
+      "2026–Present — Deployed Techmon and FormSetu and began developing a forecasting system for cloud resource demand.\n" +
+        "2025 — Built Blazion and completed an ethical hacking and cybersecurity workshop.\n" +
+        "2024 — Explored full-stack development.\n" +
+        "2023 — Started my B.Tech in Information Technology.",
+      "info"
+    );
   }
 
   showEducation(outputElement = this.output) {
-    const education = `<span style="color: #ff8c00; font-weight: bold;">🎓 Education</span>
-
-${this.wrapWithColor(
-      "┌──────────────────────────────────────────────────┐",
-      "#ff8c00"
-    )}
-${this.wrapWithColor("│", "#ff8c00")}${this.wrapWithColor(
-      " Bachelor of Information Technology ",
-      "#ffffff"
-    )}${this.wrapWithColor("│", "#ff8c00")}
-${this.wrapWithColor(
-      "└──────────────────────────────────────────────────┘",
-      "#ff8c00"
-    )}
-
-${this.wrapWithColor("🏛️ Institution:", "#ff8c00")} ${this.wrapWithColor(
-      "APJ ABDUL KALAM TECHNICAL UNIVERSITY",
-      "#ffffff"
-    )}
-${this.wrapWithColor("📅 Duration:", "#ff8c00")}    ${this.wrapWithColor(
-      "2023 - 2027",
-      "#ffffff"
-    )}
-${this.wrapWithColor("📍 Location:", "#ff8c00")}    ${this.wrapWithColor(
-      "Lucknow, Uttar Pradesh, India",
-      "#ffffff"
-    )}
-
-${this.wrapWithColor(
-      "╭──────────────────────────────────────────────────╮",
-      "#ff8c00"
-    )}
-${this.wrapWithColor("│", "#ff8c00")}${this.wrapWithColor(
-      " Foundation of my software engineering journey ",
-      "#ffffff"
-    )}${this.wrapWithColor("│", "#ff8c00")}
-${this.wrapWithColor(
-      "╰──────────────────────────────────────────────────╯",
-      "#ff8c00"
-    )}`;
-
-    const educationDiv = document.createElement("div");
-    educationDiv.innerHTML = education;
-    outputElement.appendChild(educationDiv);
-    this.scrollToBottom(outputElement.closest(".terminal-content"));
+    this.printToOutput(
+      outputElement,
+      "B.Tech in Information Technology\nIEC College of Engineering & Technology · Greater Noida, India · Sep 2023–Present\n\n" +
+        "12th Standard\nSt Francis School · Kaushambi, India · 2022–2023",
+      "info"
+    );
   }
 
   showSkills(outputElement = this.output) {
-    const skills = `<span style="color: #ffff00; font-weight: bold;">💻 PROGRAMMING</span>
+    const skills = Object.entries(this.skills)
+      .map(([category, entries]) => `${category}\n${entries.join(", ")}`)
+      .join("\n\n");
+    this.printToOutput(outputElement, skills, "info");
+  }
 
-• ${this.wrapWithColor("Typescript", "#ffffff")}
-• ${this.wrapWithColor("Python", "#ffffff")}
-• ${this.wrapWithColor("Javascript", "#ffffff")}
-• ${this.wrapWithColor("Node", "#ffffff")}
-• ${this.wrapWithColor("React", "#ffffff")}
-• ${this.wrapWithColor("Angular", "#ffffff")}
-• ${this.wrapWithColor("Google Cloud", "#ffffff")}
-• ${this.wrapWithColor("AWS", "#ffffff")}
-• ${this.wrapWithColor("Azure", "#ffffff")}
-• ${this.wrapWithColor("Docker", "#ffffff")}
-• ${this.wrapWithColor("Terraform", "#ffffff")}
-• ${this.wrapWithColor("Kubernetes", "#ffffff")}
-• ${this.wrapWithColor("Java", "#ffffff")}
-• ${this.wrapWithColor("Kotlin", "#ffffff")}
-• ${this.wrapWithColor("MongoDB", "#ffffff")}
-• ${this.wrapWithColor("RethinkDB", "#ffffff")}
-• ${this.wrapWithColor("Jest", "#ffffff")}
-• ${this.wrapWithColor("ElasticSearch", "#ffffff")}
-• ${this.wrapWithColor("GraphQL", "#ffffff")}
-• ${this.wrapWithColor("Express", "#ffffff")}
-• ${this.wrapWithColor("Redis", "#ffffff")}
-• ${this.wrapWithColor("SQL", "#ffffff")}
-• ${this.wrapWithColor("HTML", "#ffffff")}
-• ${this.wrapWithColor("CSS", "#ffffff")}`;
-
-    const skillsDiv = document.createElement("div");
-    skillsDiv.innerHTML = skills;
-    outputElement.appendChild(skillsDiv);
+  showCertificates(outputElement = this.output) {
+    const list = document.createElement("ul");
+    list.className = "terminal-certificates";
+    for (const { title, issuer, date, pdf } of portfolioCertificates) {
+      const item = document.createElement("li");
+      item.textContent = `${title} · ${issuer}${date ? ` · ${date}` : ""}`;
+      if (pdf) {
+        const link = document.createElement("a");
+        link.href = `certificates/${pdf}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View PDF";
+        link.setAttribute("aria-label", `View certificate for ${title} (PDF)`);
+        item.append(" · ", link);
+      }
+      list.appendChild(item);
+    }
+    outputElement.appendChild(list);
     this.scrollToBottom(outputElement.closest(".terminal-content"));
   }
 
   showContact(outputElement = this.output) {
-    const contact = `<span style="color: #ff8c00; font-weight: bold;">📫 Contact Information</span>
-
-${this.wrapWithColor("┌────────────────────────────────────────â”", "#ff8c00")}
-${this.wrapWithColor("│", "#ff8c00")} ${this.wrapWithColor(
-      "Let's connect and create something great!",
-      "#ffffff"
-    )} ${this.wrapWithColor("│", "#ff8c00")}
-${this.wrapWithColor("└────────────────────────────────────────┘", "#ff8c00")}
-
-${this.wrapWithColor("✉", "#ff8c00")}  ${this.wrapWithColor(
-      "Email:",
-      "#ff8c00"
-    )} ${this.wrapWithColor(
-      '<a href="mailto:itzvaibhav@gmail.com" style="color: #ffffff; text-decoration: none;">itzvaibhav@gmail.com</a>',
-      "#ffffff"
-    )}
-
-${this.wrapWithColor("Œ", "#ff8c00")}  ${this.wrapWithColor(
-      "Website:",
-      "#ff8c00"
-    )} ${this.wrapWithColor(
-      '<a href="https://my-storytelling-portfolio.vercel.app" target="_blank" style="color: #ffffff; text-decoration: none;">my-storytelling-portfolio.vercel.app</a>',
-      "#ffffff"
-    )}
-
-${this.wrapWithColor("⚡", "#ff8c00")}  ${this.wrapWithColor(
-      "Github:",
-      "#ff8c00"
-    )} ${this.wrapWithColor(
-      '<a href="https://github.com/vaibhav-buildz" target="_blank" style="color: #ffffff; text-decoration: none;">github.com/vaibhav-buildz</a>',
-      "#ffffff"
-    )}
-
-${this.wrapWithColor("💼", "#ff8c00")}  ${this.wrapWithColor(
-      "LinkedIn:",
-      "#ff8c00"
-    )} ${this.wrapWithColor(
-      '<a href="https://linkedin.com/in/vaibhav-yadav-80b891330" target="_blank" style="color: #ffffff; text-decoration: none;">linkedin.com/in/vaibhav-yadav-80b891330</a>',
-      "#ffffff"
-    )}
-
-${this.wrapWithColor("╭────────────────────────────────────────╮", "#ff8c00")}
-${this.wrapWithColor("│", "#ff8c00")} ${this.wrapWithColor(
-      "Feel free to reach out for opportunities!",
-      "#ffffff"
-    )} ${this.wrapWithColor("│", "#ff8c00")}
-${this.wrapWithColor("╰────────────────────────────────────────╯", "#ff8c00")}`;
-
-    const contactDiv = document.createElement("div");
-    contactDiv.innerHTML = contact;
-    outputElement.appendChild(contactDiv);
+    const contact = document.createElement("div");
+    contact.className = "terminal-profile-links";
+    const links = [
+      ["Email", "mailto:vaibhav993548@gmail.com"],
+      ["LinkedIn", "https://linkedin.com/in/vaibhav9935"],
+      ["GitHub", "https://github.com/vaibhav-buildz"],
+      ["LeetCode", "https://leetcode.com/u/vaibhav-buildz/"],
+      ["Portfolio", "index.html"],
+    ];
+    for (const [label, url] of links) {
+      const link = document.createElement("a");
+      link.textContent = label;
+      link.href = url;
+      contact.appendChild(link);
+    }
+    outputElement.appendChild(contact);
     this.scrollToBottom(outputElement.closest(".terminal-content"));
   }
 
@@ -1024,38 +827,19 @@ ${this.wrapWithColor("╰──────────────────�
     }
   }
 
-  loadProjects() {
-    this.projects = [
-      {
-        title: "Interactive Terminal Resume",
-        description: "A unique terminal-based resume with interactive features",
-        image: "path/to/project-image.jpg",
-        technologies: ["JavaScript", "HTML", "CSS"],
-        demo: "https://demo.example.com",
-        repo: "https://github.com/example/repo",
-      },
-      // Add more projects
-    ];
-  }
-
   loadSkills() {
     this.skills = {
-      programming: {
-        JavaScript: 95,
-        Python: 90,
-        "React.js": 85,
-        "Node.js": 88,
-      },
-      cloud: {
-        "Google Cloud": 92,
-        AWS: 85,
-        Azure: 80,
-      },
-      databases: {
-        MongoDB: 90,
-        PostgreSQL: 85,
-        Redis: 82,
-      },
+      Languages: ["TypeScript", "JavaScript", "Python", "SQL", "Java", "Kotlin", "HTML", "CSS"],
+      Frontend: ["Next.js", "React.js", "Tailwind CSS", "Angular"],
+      Backend: ["Node.js", "Express.js", "FastAPI", "REST APIs", "GraphQL"],
+      Databases: ["PostgreSQL", "MongoDB", "Supabase", "RethinkDB", "Redis"],
+      "Computer Science": [
+        "Data Structures & Algorithms", "Object-Oriented Programming", "DBMS", "Operating Systems", "Computer Networks",
+      ],
+      "Tools & Cloud": [
+        "Git", "GitHub", "Docker", "AWS", "Vercel", "Linux", "Google Cloud", "Azure", "Terraform", "Kubernetes", "Elasticsearch", "Jest",
+      ],
+      "AI & Cloud Projects": ["Gemini API", "Machine Learning", "Cloud Computing", "Claude Code", "Anthropic API", "Model Context Protocol"],
     };
   }
 
@@ -1097,69 +881,42 @@ ${this.wrapWithColor("╰──────────────────�
   // Projects showcase
   showProjects() {
     const container = this.projectsModal.querySelector(".projects-container");
-    container.innerHTML = this.projects
-      .map(
-        (project) => `
-      <div class="project-card">
-        <img src="${project.image}" alt="${project.title
-          }" class="project-image">
+    container.innerHTML = portfolioProjects.map((project) => `
+      <article class="project-card">
         <div class="project-details">
           <h3 class="project-title">${project.title}</h3>
+          <p class="project-period">${project.subtitle ? `${project.subtitle} · ` : ""}${project.period}</p>
           <p class="project-description">${project.description}</p>
           <div class="project-tech">
-            ${project.technologies
-            .map(
-              (tech) => `
-              <span class="tech-tag">${tech}</span>
-            `
-            )
-            .join("")}
+            ${project.technologies.map((tech) => `<span class="tech-tag">${tech}</span>`).join("")}
           </div>
-          <div class="project-links">
-            <a href="${project.demo}" class="project-link" target="_blank">
-              <i class="fas fa-external-link-alt"></i> Demo
-            </a>
-            <a href="${project.repo}" class="project-link" target="_blank">
-              <i class="fab fa-github"></i> Repository
-            </a>
-          </div>
+          ${project.url ? `<a href="${project.url}" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open ${project.title}">View live project</a>` : ""}
         </div>
-      </div>
-    `
-      )
-      .join("");
+      </article>
+    `).join("");
     this.showModal(this.projectsModal);
   }
 
-  // Skills visualization
   showSkillsVisualization() {
     const container = this.skillsModal.querySelector(".skills-container");
-    container.innerHTML = Object.entries(this.skills)
-      .map(
-        ([category, skills]) => `
-      <div class="skill-category">
-        <h3 class="skill-category-title">${category}</h3>
-        <div class="skill-bars">
-          ${Object.entries(skills)
-            .map(
-              ([skill, level]) => `
-            <div class="skill-item">
-              <div class="skill-info">
-                <span class="skill-name">${skill}</span>
-                <span class="skill-level">${level}%</span>
-              </div>
-              <div class="skill-progress">
-                <div class="skill-progress-bar" style="width: ${level}%"></div>
-              </div>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-    `
-      )
-      .join("");
+    container.replaceChildren();
+    for (const [category, entries] of Object.entries(this.skills)) {
+      const group = document.createElement("section");
+      group.className = "skill-category";
+      const heading = document.createElement("h3");
+      heading.className = "skill-category-title";
+      heading.textContent = category;
+      const tags = document.createElement("div");
+      tags.className = "project-tech";
+      for (const entry of entries) {
+        const tag = document.createElement("span");
+        tag.className = "tech-tag";
+        tag.textContent = entry;
+        tags.appendChild(tag);
+      }
+      group.append(heading, tags);
+      container.appendChild(group);
+    }
     this.showModal(this.skillsModal);
   }
 
@@ -1176,20 +933,15 @@ ${this.wrapWithColor("╰──────────────────�
     return current;
   }
 
-  // PDF Generation
-  async generatePDF() {
-    const outputElement = this.terminals[this.activeTerminal].input
-      .closest(".terminal-content")
-      .querySelector("[id^='output']");
-    this.printToOutput(outputElement, "Generating PDF resume...", "info");
-    // Placeholder for actual PDF generation
-    setTimeout(() => {
-      this.printToOutput(
-        outputElement,
-        "PDF generation is not yet implemented.",
-        "error"
-      );
-    }, 1000);
+  downloadResume(outputElement) {
+    const link = document.createElement("a");
+    link.href = "Vaibhav_Yadav_Resume.pdf";
+    link.download = "Vaibhav_Yadav_Resume.pdf";
+    link.className = "terminal-download";
+    link.textContent = "Download résumé (PDF)";
+    outputElement.appendChild(link);
+    this.scrollToBottom(outputElement.closest(".terminal-content"));
+    link.click();
   }
 
   // Mini-game - Snake game with p5.js
@@ -1825,7 +1577,7 @@ ${this.wrapWithColor("╰──────────────────�
 
     // Add role
     const role = document.createElement("div");
-    role.textContent = "Software Engineer • Bug Bounty Hunter";
+    role.textContent = "Full-Stack Developer";
     role.style.color = "#666666";
     role.style.fontSize = "10px";
     role.style.fontFamily = "'Fira Code', monospace";
@@ -1957,7 +1709,7 @@ ${this.wrapWithColor("╰──────────────────�
     urlContainer.style.textAlign = "center";
 
     const url = document.createElement("div");
-    url.textContent = "vaibhavyadav.me";
+    url.textContent = "my-storytelling-portfolio.vercel.app";
     url.style.color = "#87cefa";
     url.style.fontSize = "12px";
     url.style.fontFamily = "'Fira Code', monospace";

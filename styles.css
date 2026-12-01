@@ -655,7 +655,7 @@ body {
 /* Projects showcase styles */
 .projects-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 25px;
 }
 
@@ -670,13 +670,6 @@ body {
 .project-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-}
-
-.project-image {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-  border-bottom: 1px solid var(--border-color);
 }
 
 .project-details {
@@ -695,6 +688,12 @@ body {
   color: var(--text-dim);
 }
 
+.project-period {
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+  font-size: 0.875rem;
+}
+
 .project-tech {
   display: flex;
   flex-wrap: wrap;
@@ -710,18 +709,10 @@ body {
   color: var(--text-color);
 }
 
-.project-links {
-  display: flex;
-  gap: 15px;
-  margin-top: 15px;
-}
-
 .project-link {
   color: var(--text-bright);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  display: inline-block;
+  margin-top: 1rem;
 }
 
 .project-link:hover {
@@ -743,6 +734,27 @@ body {
   font-size: 1.3rem;
   margin-bottom: 15px;
   color: var(--text-bright);
+}
+
+.terminal-certificates {
+  padding-left: 1.25rem;
+}
+
+.terminal-certificates li {
+  margin-bottom: 0.65rem;
+}
+
+.terminal-profile-links a {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.35rem;
+}
+
+.terminal-certificates a,
+.terminal-profile-links a,
+.terminal-download {
+  color: var(--text-bright);
+  text-underline-offset: 0.2em;
 }
 
 .skill-bars {
