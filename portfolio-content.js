@@ -2,14 +2,16 @@
 const portfolioProjects = [
   {
     title: "Techmon",
+    repo: "https://github.com/vaibhav-buildz/techmon",
     subtitle: "Social platform for tech students",
     period: "2026",
     description: "Built and deployed a social platform with profiles, posts, stories, and content discovery. Added real-time messaging and notifications with Supabase Realtime, plus search, a job board, and reporting tools.",
     technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    url: "https://techmon-cpea.vercel.app/",
+    url: "https://techmon-beta.vercel.app/",
   },
   {
     title: "FormSetu",
+    repo: "https://github.com/vaibhav-buildz/formsetu",
     subtitle: "AI-powered form builder",
     period: "2026 – Present",
     description: "Building a platform to create, manage, validate, and distribute forms. Integrated the Gemini API into form workflows and used Supabase to store application data.",
@@ -17,13 +19,17 @@ const portfolioProjects = [
     url: "https://formsetu-tau.vercel.app/",
   },
   {
-    title: "Predictive Resource Allocation in Cloud Computing",
+    title: "CloudPilot",
+    repo: "https://github.com/vaibhav-buildz/cloudpilot",
+    subtitle: "Predictive Resource Allocation in Cloud Computing",
+    url: "https://cloudpilot-orcin.vercel.app/",
     period: "2026 – Present",
     description: "Developing a system that forecasts CPU and memory demand from historical workloads to inform scaling decisions for cloud servers, virtual machines, and containers.",
     technologies: ["Machine Learning", "Cloud Computing"],
   },
   {
     title: "Blazion",
+    repo: "https://github.com/vaibhav-buildz/Blazion_io",
     subtitle: "Product ecosystem website",
     period: "2025",
     description: "Built a multi-page product website with responsive navigation, canvas particles, parallax, and reusable scroll effects. Used a lightweight Node.js static server and automated theme tooling.",
@@ -40,10 +46,48 @@ const portfolioCertificates = [
   { title: "Claude with the Anthropic API", issuer: "Anthropic", date: "May 2026", pdf: "claude-with-the-anthropic-api.pdf" },
   { title: "Claude Code in Action", issuer: "Anthropic", date: "May 2026", pdf: "claude-code-in-action.pdf" },
   { title: "DevOps Skill Up", issuer: "GeeksforGeeks × NationSkillUp", date: "Nov 2025" },
-  { title: "Ethical Hacking & Cybersecurity Workshop", issuer: "VaultofCodes", date: "Nov 2025", pdf: "ethical-hacking-cybersecurity-workshop.pdf" },
   { title: "Linux Skill Up", issuer: "GeeksforGeeks × NationSkillUp", date: "Jul 2025", pdf: "linux-skill-up.pdf" },
   { title: "Claude 101", issuer: "Anthropic", date: "Jun 2025", pdf: "claude-101.pdf" },
   { title: "Python Skill Up", issuer: "GeeksforGeeks × NationSkillUp", date: "Mar 2025", pdf: "python-skill-up.pdf" },
-  { title: "Introduction to Model Context Protocol", issuer: "Anthropic", pdf: "introduction-to-model-context-protocol.pdf" },
-  { title: "Git Skill Up", issuer: "GeeksforGeeks × NationSkillUp", pdf: "git-skill-up.pdf" },
 ];
+
+const portfolioProfile = {
+  about: "I’m a full-stack developer and final-year B.Tech Information Technology student at IEC College of Engineering & Technology. I build end-to-end web applications with Next.js, React, TypeScript, Node.js, Python/FastAPI, and PostgreSQL. Cybersecurity is a secondary interest, particularly web application security and secure development.",
+  skills: {
+    Languages: ["TypeScript", "JavaScript", "Python", "SQL"],
+    Frontend: ["Next.js", "React", "Tailwind CSS"],
+    Backend: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
+    Databases: ["PostgreSQL", "MongoDB", "Supabase"],
+    "Core CS": ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
+    "Tools & Cloud": ["Git", "GitHub", "Docker", "AWS", "Vercel"],
+    "Cybersecurity Fundamentals": [
+      "Ethical Hacking Fundamentals", "Web Application Security", "OWASP Top 10",
+      "Networking Fundamentals", "Kali Linux", "Nmap", "Bash", "Security Scripting",
+    ],
+    "Secure Development": ["JWT", "OAuth 2.0", "RBAC", "Secure Coding", "Input Validation"],
+  },
+  journey: [
+    { period: "2022–2023", title: "12th Standard", detail: "St Francis School · Kaushambi, India" },
+    { period: "September 2023–Present", title: "B.Tech in Information Technology", detail: "IEC College of Engineering & Technology · Greater Noida, India" },
+    ...["Blazion", "Techmon", "FormSetu", "CloudPilot"].map(title => {
+      const project = portfolioProjects.find(project => project.title === title);
+      return { period: project.period, title, detail: project.subtitle };
+    }),
+    { period: "July 2026", title: "Learn Ethical Hacking From Scratch", detail: "Completed Udemy coursework in ethical hacking fundamentals" },
+  ],
+  links: [
+    ["GitHub", "https://github.com/vaibhav-buildz", "fab fa-github"],
+    ["LinkedIn", "https://www.linkedin.com/in/vaibhav9935", "fab fa-linkedin"],
+    ["LeetCode", "https://leetcode.com/u/vaibhav-buildz/", "fas fa-code"],
+    ["Email", "mailto:vaibhav993548@gmail.com", "fas fa-envelope"],
+    ["Portfolio", "https://my-storytelling-portfolio.vercel.app/", "fas fa-globe"],
+  ],
+};
+
+function projectLinks(project, className) {
+  return [[project.url, "Live site"], [project.repo, "GitHub repository"]]
+    .filter(([url]) => url)
+    .map(([url, label]) => '<a class="' + className + '" href="' + url +
+      '" target="_blank" rel="noopener noreferrer" aria-label="' + label + ' for ' +
+      project.title + '">' + label + '</a>').join("");
+}

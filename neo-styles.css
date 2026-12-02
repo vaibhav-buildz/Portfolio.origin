@@ -785,8 +785,8 @@ body[data-theme="dark"] .job-desc i {
 }
 
 .hero-content {
-  display: grid !important;
-  grid-template-columns: 1.2fr 0.8fr !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 4rem;
   align-items: center;
   position: relative;
@@ -1941,7 +1941,9 @@ body[data-theme="dark"] .stat-number {
 .timeline-list {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.1rem;
+  padding: 0;
+  list-style: none;
 }
 
 .timeline-item-flat {
@@ -3757,9 +3759,19 @@ body[data-theme="dark"] .mobile-nav-link {
   }
 }
 
-#projects,
-#certificates {
+main section[id],
+.container section[id] {
   scroll-margin-top: 6rem;
+}
+
+.portfolio-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+
+.skills-grid-modern .skill-box-title {
+  margin-bottom: 0.75rem;
 }
 
 .portfolio-project-grid {

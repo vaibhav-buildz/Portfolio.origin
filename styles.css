@@ -176,15 +176,13 @@ body {
   gap: 15px;
 }
 
-.theme-selector,
-.language-selector {
+.theme-selector {
   cursor: pointer;
   color: var(--text-dim);
   transition: color 0.2s ease;
 }
 
-.theme-selector:hover,
-.language-selector:hover {
+.theme-selector:hover {
   color: var(--text-bright);
 }
 
@@ -627,31 +625,6 @@ body {
   opacity: 0.3;
 }
 
-/* Language selector styles */
-.language-options {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.language-option {
-  padding: 12px 20px;
-  background-color: var(--terminal-highlight);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.language-option:hover {
-  background-color: var(--border-color);
-  transform: translateX(5px);
-}
-
-.language-option.active {
-  background-color: var(--text-dim);
-  color: var(--terminal-bg);
-}
-
 /* Projects showcase styles */
 .projects-container {
   display: grid;
@@ -712,6 +685,16 @@ body {
 .project-link {
   color: var(--text-bright);
   display: inline-block;
+}
+
+.portfolio-project-links,
+.terminal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.portfolio-project-links {
   margin-top: 1rem;
 }
 
@@ -755,45 +738,6 @@ body {
 .terminal-download {
   color: var(--text-bright);
   text-underline-offset: 0.2em;
-}
-
-.skill-bars {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 15px;
-}
-
-.skill-item {
-  margin-bottom: 15px;
-}
-
-.skill-info {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 5px;
-}
-
-.skill-name {
-  color: var(--text-color);
-}
-
-.skill-level {
-  color: var(--text-dim);
-}
-
-.skill-progress {
-  height: 8px;
-  width: 100%;
-  background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.skill-progress-bar {
-  height: 100%;
-  background-color: var(--text-bright);
-  border-radius: 4px;
-  transition: width 1s ease;
 }
 
 /* Typing animation */
@@ -1001,61 +945,4 @@ body {
   color: var(--text-dim);
   font-size: 0.9rem;
   text-align: center;
-}
-
-/* Weather display styles */
-.weather-container {
-  width: 100%;
-  max-width: 400px;
-  margin: 15px 0;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 15px;
-  background-color: rgba(0, 0, 0, 0.3);
-  overflow: hidden;
-}
-
-.weather-header {
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.weather-body {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.weather-main {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.weather-details {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  color: var(--text-color);
-}
-
-/* Calculator styles */
-.calculation {
-  margin: 10px 0;
-  padding: 10px;
-  background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 6px;
-  border-left: 3px solid var(--text-bright);
-}
-
-.calculation-expression {
-  margin-bottom: 5px;
-  font-family: "Fira Code", monospace;
-}
-
-.calculation-result {
-  font-size: 1.2rem;
-  font-weight: bold;
-  font-family: "Fira Code", monospace;
 }

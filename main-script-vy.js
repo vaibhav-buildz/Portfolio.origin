@@ -12,9 +12,7 @@ class TerminalResume {
     this.resizing = null;
 
     // New properties for themes and game
-    this.currentTheme = localStorage.getItem("theme") || "default";
-    this.skills = {};
-    this.fileSystem = {};
+    this.currentTheme = localStorage.getItem("terminal-theme") || "default";
     this.gameActive = false;
     this.gameHandler = null;
 
@@ -27,8 +25,7 @@ class TerminalResume {
     this.themeToggle = document.getElementById("theme-toggle");
 
     this.setupEventListeners();
-    this.loadSkills();
-    this.setupFileSystem();
+    this.skills = portfolioProfile.skills;
     this.init();
   }
 
@@ -49,10 +46,6 @@ class TerminalResume {
     });
 
     // Hide language toggle since we're removing that feature
-    const languageToggle = document.getElementById("language-toggle");
-    if (languageToggle && languageToggle.parentElement) {
-      languageToggle.parentElement.style.display = "none";
-    }
 
     // Theme selection
     document.querySelectorAll(".theme-option").forEach((option) => {
@@ -213,7 +206,6 @@ class TerminalResume {
       "exit-game",
       "matrix",
       "stop-matrix",
-      "weather",
       "calc",
       "calculate",
       "pdf",
@@ -503,9 +495,6 @@ class TerminalResume {
         this.stopMatrixEffect();
         this.printToOutput(outputElement, "Matrix effect stopped.", "info");
         break;
-      case "weather":
-        this.showWeather(args.join(" "), outputElement);
-        break;
       case "calc":
       case "calculate":
         this.calculate(args.join(" "), outputElement);
@@ -603,9 +592,6 @@ class TerminalResume {
       this.wrapWithColor("• matrix", "#98fb98") +
       "    " +
       this.wrapWithColor("Start Matrix digital rain effect\n", "#ffffff") +
-      this.wrapWithColor("• weather", "#98fb98") +
-      "   " +
-      this.wrapWithColor("Check weather for a location\n", "#ffffff") +
       this.wrapWithColor("• calc", "#98fb98") +
       "      " +
       this.wrapWithColor("Calculate mathematical expressions\n", "#ffffff") +
@@ -649,11 +635,7 @@ class TerminalResume {
   }
 
   showAbout(outputElement = this.output) {
-    this.printToOutput(
-      outputElement,
-      "I'm Vaibhav Yadav, a full-stack developer and final-year B.Tech Information Technology student in Greater Noida. I build and ship web applications with Next.js, React, TypeScript, Node.js, Python/FastAPI, and PostgreSQL. My projects include Techmon, FormSetu, and Blazion. I also practice web security and bug bounty hunting.",
-      "info"
-    );
+    this.printToOutput(outputElement, portfolioProfile.about, "info");
   }
 
   wrapWithColor(text, color) {
@@ -727,14 +709,9 @@ class TerminalResume {
   }
 
   showExperience(outputElement = this.output) {
-    this.printToOutput(
-      outputElement,
-      "2026–Present — Deployed Techmon and FormSetu and began developing a forecasting system for cloud resource demand.\n" +
-        "2025 — Built Blazion and completed an ethical hacking and cybersecurity workshop.\n" +
-        "2024 — Explored full-stack development.\n" +
-        "2023 — Started my B.Tech in Information Technology.",
-      "info"
-    );
+    const timeline = portfolioProfile.journey
+      .map(entry => [entry.period, entry.title, entry.detail].join(" · ")).join("\n");
+    this.printToOutput(outputElement, timeline, "info");
   }
 
   showEducation(outputElement = this.output) {
@@ -777,14 +754,7 @@ class TerminalResume {
   showContact(outputElement = this.output) {
     const contact = document.createElement("div");
     contact.className = "terminal-profile-links";
-    const links = [
-      ["Email", "mailto:vaibhav993548@gmail.com"],
-      ["LinkedIn", "https://linkedin.com/in/vaibhav9935"],
-      ["GitHub", "https://github.com/vaibhav-buildz"],
-      ["LeetCode", "https://leetcode.com/u/vaibhav-buildz/"],
-      ["Portfolio", "index.html"],
-    ];
-    for (const [label, url] of links) {
+    for (const [label, url] of portfolioProfile.links) {
       const link = document.createElement("a");
       link.textContent = label;
       link.href = url;
@@ -827,44 +797,10 @@ class TerminalResume {
     }
   }
 
-  loadSkills() {
-    this.skills = {
-      Languages: ["TypeScript", "JavaScript", "Python", "SQL", "Java", "Kotlin", "HTML", "CSS"],
-      Frontend: ["Next.js", "React.js", "Tailwind CSS", "Angular"],
-      Backend: ["Node.js", "Express.js", "FastAPI", "REST APIs", "GraphQL"],
-      Databases: ["PostgreSQL", "MongoDB", "Supabase", "RethinkDB", "Redis"],
-      "Computer Science": [
-        "Data Structures & Algorithms", "Object-Oriented Programming", "DBMS", "Operating Systems", "Computer Networks",
-      ],
-      "Tools & Cloud": [
-        "Git", "GitHub", "Docker", "AWS", "Vercel", "Linux", "Google Cloud", "Azure", "Terraform", "Kubernetes", "Elasticsearch", "Jest",
-      ],
-      "AI & Cloud Projects": ["Gemini API", "Machine Learning", "Cloud Computing", "Claude Code", "Anthropic API", "Model Context Protocol"],
-    };
-  }
-
-  setupFileSystem() {
-    this.fileSystem = {
-      resume: {
-        type: "directory",
-        contents: {
-          "about.txt": { type: "file", content: "About me..." },
-          "skills.md": { type: "file", content: "# Skills..." },
-          projects: {
-            type: "directory",
-            contents: {
-              "project1.md": { type: "file", content: "Project 1 details..." },
-            },
-          },
-        },
-      },
-    };
-  }
-
   // Theme handling
   handleThemeChange(theme) {
     this.terminal.className = `terminal theme-${theme}`;
-    localStorage.setItem("theme", theme);
+    localStorage.setItem("terminal-theme", theme);
     this.currentTheme = theme;
     this.closeModal(this.themeModal);
   }
@@ -890,7 +826,7 @@ class TerminalResume {
           <div class="project-tech">
             ${project.technologies.map((tech) => `<span class="tech-tag">${tech}</span>`).join("")}
           </div>
-          ${project.url ? `<a href="${project.url}" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open ${project.title}">View live project</a>` : ""}
+          <div class="portfolio-project-links">${projectLinks(project, "project-link")}</div>
         </div>
       </article>
     `).join("");
@@ -918,19 +854,6 @@ class TerminalResume {
       container.appendChild(group);
     }
     this.showModal(this.skillsModal);
-  }
-
-  // File explorer
-  navigateFileSystem(path) {
-    const parts = path.split("/").filter(Boolean);
-    let current = this.fileSystem;
-    for (const part of parts) {
-      if (current.type !== "directory" || !current.contents[part]) {
-        return null;
-      }
-      current = current.contents[part];
-    }
-    return current;
   }
 
   downloadResume(outputElement) {
@@ -1343,74 +1266,6 @@ class TerminalResume {
     }
   }
 
-  // Weather command
-  async showWeather(location, outputElement) {
-    if (!location) {
-      this.printToOutput(
-        outputElement,
-        "Please specify a location. Usage: weather [city name]",
-        "error"
-      );
-      return;
-    }
-
-    this.printToOutput(
-      outputElement,
-      `Fetching weather for ${location}...`,
-      "info"
-    );
-
-    try {
-      // Using OpenWeatherMap API
-      const apiKey = "4331a27995f4c5b5e8d1eab1ed3d88b4"; // Free API key with limited usage
-      const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(
-        location
-      )}&appid=${apiKey}&units=metric`;
-
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error(`Error: ${response.status} - ${response.statusText}`);
-      }
-
-      const data = await response.json();
-
-      // Format weather data
-      const weatherHTML = `<div class="weather-container">
-        <div class="weather-header">
-          <span style="color: #ffff00; font-weight: bold;">🌤️ Weather for ${data.name
-        }, ${data.sys.country}</span>
-        </div>
-        <div class="weather-body">
-          <div class="weather-main">
-            <span style="font-size: 2rem; color: #ffffff;">${Math.round(
-          data.main.temp
-        )}°C</span>
-            <span style="color: #cccccc;">${data.weather[0].main}</span>
-          </div>
-          <div class="weather-details">
-            <div><span style="color: #87cefa;">Feels like:</span> ${Math.round(
-          data.main.feels_like
-        )}°C</div>
-            <div><span style="color: #87cefa;">Humidity:</span> ${data.main.humidity
-        }%</div>
-            <div><span style="color: #87cefa;">Wind:</span> ${Math.round(
-          data.wind.speed * 3.6
-        )} km/h</div>
-          </div>
-        </div>
-      </div>`;
-
-      this.printToOutput(outputElement, weatherHTML, "");
-    } catch (error) {
-      this.printToOutput(
-        outputElement,
-        `Failed to fetch weather data: ${error.message}`,
-        "error"
-      );
-    }
-  }
-
   // Calculator command
   calculate(expression, outputElement) {
     if (!expression) {
@@ -1440,18 +1295,7 @@ class TerminalResume {
           ? result.toFixed(4).replace(/\.?0+$/, "")
           : result.toString();
 
-      const calculationHTML = `<div class="calculation">
-        <div class="calculation-expression">${this.wrapWithColor(
-        expression,
-        "#87cefa"
-      )}</div>
-        <div class="calculation-result">${this.wrapWithColor(
-        "= " + formattedResult,
-        "#98fb98"
-      )}</div>
-      </div>`;
-
-      this.printToOutput(outputElement, calculationHTML, "");
+      this.printToOutput(outputElement, expression + " = " + formattedResult, "info");
     } catch (error) {
       this.printToOutput(
         outputElement,
