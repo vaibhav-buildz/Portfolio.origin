@@ -725,7 +725,10 @@ class TerminalResume {
 
   showSkills(outputElement = this.output) {
     const skills = Object.entries(this.skills)
-      .map(([category, entries]) => `${category}\n${entries.join(", ")}`)
+      .map(([group, categories]) => [
+        group,
+        ...Object.entries(categories).map(([category, entries]) => category + ": " + entries.join(", ")),
+      ].join("\n"))
       .join("\n\n");
     this.printToOutput(outputElement, skills, "info");
   }
@@ -836,22 +839,29 @@ class TerminalResume {
   showSkillsVisualization() {
     const container = this.skillsModal.querySelector(".skills-container");
     container.replaceChildren();
-    for (const [category, entries] of Object.entries(this.skills)) {
-      const group = document.createElement("section");
-      group.className = "skill-category";
-      const heading = document.createElement("h3");
-      heading.className = "skill-category-title";
-      heading.textContent = category;
-      const tags = document.createElement("div");
-      tags.className = "project-tech";
-      for (const entry of entries) {
-        const tag = document.createElement("span");
-        tag.className = "tech-tag";
-        tag.textContent = entry;
-        tags.appendChild(tag);
+    for (const [groupName, categories] of Object.entries(this.skills)) {
+      const section = document.createElement("section");
+      const title = document.createElement("h3");
+      title.textContent = groupName;
+      section.appendChild(title);
+      for (const [category, entries] of Object.entries(categories)) {
+        const group = document.createElement("section");
+        group.className = "skill-category";
+        const heading = document.createElement("h4");
+        heading.className = "skill-category-title";
+        heading.textContent = category;
+        const tags = document.createElement("div");
+        tags.className = "project-tech";
+        for (const entry of entries) {
+          const tag = document.createElement("span");
+          tag.className = "tech-tag";
+          tag.textContent = entry;
+          tags.appendChild(tag);
+        }
+        group.append(heading, tags);
+        section.appendChild(group);
       }
-      group.append(heading, tags);
-      container.appendChild(group);
+      container.appendChild(section);
     }
     this.showModal(this.skillsModal);
   }

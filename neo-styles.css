@@ -3771,6 +3771,14 @@ main section[id],
   gap: 0.35rem 1.25rem;
 }
 
+.portfolio-skill-group > h3 {
+  margin-bottom: 1rem;
+}
+
+.portfolio-skill-group + .portfolio-skill-group {
+  margin-top: 2rem;
+}
+
 .portfolio-project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

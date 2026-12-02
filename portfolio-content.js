@@ -54,17 +54,21 @@ const portfolioCertificates = [
 const portfolioProfile = {
   about: "I’m a full-stack developer and final-year B.Tech Information Technology student at IEC College of Engineering & Technology. I build end-to-end web applications with Next.js, React, TypeScript, Node.js, Python/FastAPI, and PostgreSQL. Cybersecurity is a secondary interest, particularly web application security and secure development.",
   skills: {
-    Languages: ["TypeScript", "JavaScript", "Python", "SQL"],
-    Frontend: ["Next.js", "React", "Tailwind CSS"],
-    Backend: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
-    Databases: ["PostgreSQL", "MongoDB", "Supabase"],
-    "Core CS": ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
-    "Tools & Cloud": ["Git", "GitHub", "Docker", "AWS", "Vercel"],
-    "Cybersecurity Fundamentals": [
-      "Ethical Hacking Fundamentals", "Web Application Security", "OWASP Top 10",
-      "Networking Fundamentals", "Kali Linux", "Nmap", "Bash", "Security Scripting",
-    ],
-    "Secure Development": ["JWT", "OAuth 2.0", "RBAC", "Secure Coding", "Input Validation"],
+    "Full Stack": {
+      Languages: ["TypeScript", "JavaScript", "Python", "SQL"],
+      Frontend: ["Next.js", "React", "Tailwind CSS"],
+      Backend: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
+      Databases: ["PostgreSQL", "MongoDB", "Supabase"],
+      "Core CS": ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
+      "Tools & Cloud": ["Git", "GitHub", "Docker", "AWS", "Vercel"],
+    },
+    Security: {
+      "Cybersecurity Fundamentals": [
+        "Ethical Hacking Fundamentals", "Web Application Security", "OWASP Top 10",
+        "Networking Fundamentals", "Kali Linux", "Nmap", "Bash", "Security Scripting",
+      ],
+      "Secure Development": ["JWT", "OAuth 2.0", "RBAC", "Secure Coding", "Input Validation"],
+    },
   },
   journey: [
     { period: "2022–2023", title: "12th Standard", detail: "St Francis School · Kaushambi, India" },
