@@ -60,9 +60,11 @@ const portfolioProfile = {
   skills: {
     "Full Stack": {
       Languages: ["TypeScript", "JavaScript", "Python", "SQL"],
-      Frontend: ["Next.js", "React", "Tailwind CSS"],
-      Backend: ["Node.js", "Express.js", "FastAPI", "REST APIs"],
-      Databases: ["PostgreSQL", "MongoDB", "Supabase"],
+      "Web Application Stack": [
+        "Next.js", "React", "Tailwind CSS",
+        "Node.js", "Express.js", "FastAPI", "REST APIs",
+        "PostgreSQL", "MongoDB", "Supabase",
+      ],
       "Core CS": ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
       "Tools & Cloud": ["Git", "GitHub", "Docker", "AWS", "Vercel"],
     },
