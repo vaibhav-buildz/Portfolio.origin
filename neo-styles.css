@@ -3335,33 +3335,162 @@ main section[id],
   text-decoration-thickness: 0.15em;
 }
 
-.certificate-list {
-  list-style: none;
-  padding: 0 clamp(1rem, 3vw, 2rem);
-  background: var(--white);
-  border: var(--border-width) solid var(--border);
-  box-shadow: 8px 8px 0 var(--border);
+.certificate-coverflow {
+  text-align: center;
 }
 
-.certificate-item {
+.certificate-viewport {
+  overflow: hidden;
+}
+
+.certificate-stage {
+  --cover-offset: 54%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 1.25rem 0 .9rem;
+  perspective: 1050px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.certificate-slide {
+  --depth: -190px;
+  --scale: .73;
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(57%, 620px);
+  aspect-ratio: 1.4;
+  padding: 0;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(calc(var(--position) * var(--cover-offset) + var(--drag-offset, 0px)), 0, var(--depth))
+    rotateY(calc(var(--position) * -27deg)) scale(var(--scale));
+  transition: transform .55s cubic-bezier(.22, .7, .24, 1), opacity .4s ease;
+}
+
+.certificate-slide:is([data-position="-1"], [data-position="1"]) {
+  --depth: -80px;
+  --scale: .86;
+  opacity: .82;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.certificate-slide[data-position="0"] {
+  --depth: 0px;
+  --scale: 1;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.certificate-slide[data-position="0"][href] { cursor: zoom-in; }
+.certificate-stage.is-dragging .certificate-slide {
+  cursor: grabbing;
+  transition: none;
+}
+
+.certificate-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.certificate-unavailable {
+  padding: .75rem;
+  font: 600 clamp(.8rem, 2vw, 1rem) 'Space Mono', monospace;
+  background: var(--bg);
+}
+
+.certificate-caption {
+  display: grid;
+  align-content: center;
+  gap: .25rem;
+  min-height: 5.5rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: .35rem .5rem;
+}
+
+.certificate-caption h3 {
+  font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+  line-height: 1.25;
+}
+
+.certificate-caption p {
+  font-size: .9rem;
+  opacity: .8;
+}
+
+.certificate-controls,
+.certificate-pagination {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding: 0.85rem 0;
+  justify-content: center;
 }
 
-.certificate-item + .certificate-item {
-  border-top: 1px solid var(--border);
+.certificate-controls { gap: .55rem; }
+.certificate-counter {
+  min-width: 5rem;
+  font: 700 .85rem 'Space Mono', monospace;
 }
 
-.certificate-item h3 {
-  font-size: 1rem;
-  margin-bottom: 0.2rem;
+.certificate-control,
+.certificate-dot {
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  cursor: pointer;
 }
 
-.certificate-item .portfolio-link {
-  flex-shrink: 0;
+.certificate-control {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--white);
+}
+
+.certificate-control:hover { background: var(--accent); color: #111; }
+.certificate-autoplay { margin-left: .25rem; }
+.certificate-control[hidden] { display: none; }
+.certificate-pagination { flex-wrap: wrap; margin-top: .5rem; }
+
+.certificate-dot {
+  width: 25px;
+  height: 30px;
+  background: transparent;
+  border: 0;
+}
+
+.certificate-dot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.certificate-dot[aria-current="true"]::before { background: currentColor; }
+
+.certificate-coverflow :focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
@@ -3369,8 +3498,12 @@ main section[id],
     grid-template-columns: 1fr;
   }
 
-  .certificate-item {
-    flex-wrap: wrap;
-  }
+  .certificate-stage { --cover-offset: 61%; perspective: 720px; }
+  .certificate-slide { width: 76%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-slide { transition: none; }
+  .certificate-autoplay { display: none; }
 }
 

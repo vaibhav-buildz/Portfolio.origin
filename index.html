@@ -390,7 +390,28 @@
 
             <section class="section" id="certificates">
                 <h2 class="section-title">CERTIFICATES</h2>
-                <ul class="certificate-list"></ul>
+                <div class="certificate-coverflow" role="region" aria-roledescription="carousel" aria-label="Certificates" data-certificate-slider>
+                    <div class="certificate-viewport">
+                        <div class="certificate-stage"></div>
+                    </div>
+                    <div class="certificate-caption" aria-live="off" aria-atomic="true">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                    <div class="certificate-controls">
+                        <button type="button" class="certificate-control" data-previous aria-label="Previous certificate">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <span class="certificate-counter" aria-label="Certificate position"></span>
+                        <button type="button" class="certificate-control" data-next aria-label="Next certificate">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="certificate-control certificate-autoplay" data-autoplay aria-label="Pause certificate autoplay">
+                            <i class="fas fa-pause" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="certificate-pagination" role="group" aria-label="Choose a certificate"></div>
+                </div>
             </section>
 
             <section class="section" id="contact">
@@ -455,6 +476,7 @@
     </div>
 
     <script src="portfolio-content.js"></script>
+    <script src="certificate-slider.js" defer></script>
     <script src="developer-activity.js" defer></script>
     <script>
 
@@ -512,15 +534,6 @@
             </article>
         `).join('');
 
-        document.querySelector('.certificate-list').innerHTML = portfolioCertificates.map(certificate => `
-            <li class="certificate-item">
-                <div>
-                    <h3>${certificate.title.replaceAll('&', '&amp;')}</h3>
-                    <p class="portfolio-meta">${certificate.issuer}${certificate.date ? ` · ${certificate.date}` : ''}</p>
-                </div>
-                ${certificate.pdf ? `<a class="portfolio-link" href="certificates/${certificate.pdf}" target="_blank" rel="noopener noreferrer" aria-label="View certificate for ${certificate.title.replaceAll('&', '&amp;')} (PDF)">View PDF</a>` : ''}
-            </li>
-        `).join('');
         // Always start at top of page on reload
         if ('scrollRestoration' in history) {
             history.scrollRestoration = 'manual';
