@@ -220,11 +220,16 @@
                             title="LinkedIn">
                             <i class="fab fa-linkedin"></i>
                         </a>
+                        <a href="https://leetcode.com/u/vaibhav-buildz/" target="_blank" rel="noopener noreferrer"
+                            class="social-btn" title="LeetCode" aria-label="LeetCode">
+                            <i class="fas fa-code" aria-hidden="true"></i>
+                        </a>
                     </div>
                     <div class="hero-cta-container">
                         <a href="Vaibhav_Yadav_Resume.pdf" download
                             class="btn-cta" style="background: var(--pink); border-color: #000;">Download Resume</a>
                         <a href="#projects" class="btn-cta">View Projects</a>
+                        <a href="#contact" class="btn-cta">Get in Touch!</a>
                     </div>
                 </div>
                 <div class="hero-right">
@@ -279,6 +284,16 @@
                         </div>
                     </div>
                 </div>
+            </div>
+            <div class="tech-badges">
+                <span class="tech-badge"><i class="fas fa-code" aria-hidden="true"></i> Next.js</span>
+                <span class="tech-badge"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</span>
+                <span class="tech-badge"><i class="fab fa-react" aria-hidden="true"></i> React</span>
+                <span class="tech-badge"><i class="fab fa-python" aria-hidden="true"></i> Python</span>
+                <span class="tech-badge"><i class="fab fa-js" aria-hidden="true"></i> TypeScript</span>
+                <span class="tech-badge"><i class="fas fa-database" aria-hidden="true"></i> PostgreSQL</span>
+                <span class="tech-badge"><i class="fab fa-docker" aria-hidden="true"></i> Docker</span>
+                <span class="tech-badge"><i class="fab fa-aws" aria-hidden="true"></i> AWS</span>
             </div>
         </section>
 
@@ -516,9 +531,22 @@
     <script>
 
         document.querySelector('.profile-about').textContent = portfolioProfile.about;
+        const skillIcons = {
+            Languages: 'fas fa-code',
+            Frontend: 'fab fa-react',
+            Backend: 'fas fa-server',
+            Databases: 'fas fa-database',
+            'Core CS': 'fas fa-laptop-code',
+            'Tools & Cloud': 'fas fa-tools',
+            'Cybersecurity Fundamentals': 'fas fa-shield-alt',
+            'Secure Development': 'fas fa-lock',
+        };
         document.querySelector('.skills-grid-modern').innerHTML = Object.entries(portfolioProfile.skills).map(([category, skills]) => `
             <article class="skill-box">
-                <h3 class="skill-box-title">${category.replaceAll('&', '&amp;')}</h3>
+                <div class="skill-box-header">
+                    <i class="${skillIcons[category]} skill-icon-large" aria-hidden="true"></i>
+                    <h3 class="skill-box-title">${category.replaceAll('&', '&amp;')}</h3>
+                </div>
                 <div class="tech-tags">${skills.map(skill => `<span class="tag">${skill}</span>`).join('')}</div>
             </article>
         `).join('');

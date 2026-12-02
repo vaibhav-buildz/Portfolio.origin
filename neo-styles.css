@@ -853,6 +853,7 @@ body[data-theme="dark"] .job-desc i {
 
 .hero-cta-container {
   display: flex;
+  flex-wrap: wrap;
   flex-direction: row;
   align-items: center;
   gap: 1.5rem;
@@ -3768,10 +3769,6 @@ main section[id],
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.25rem;
-}
-
-.skills-grid-modern .skill-box-title {
-  margin-bottom: 0.75rem;
 }
 
 .portfolio-project-grid {
