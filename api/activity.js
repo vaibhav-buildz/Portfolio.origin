@@ -1,6 +1,7 @@
 const username = "vaibhav-buildz";
 const githubApi = "https://api.github.com";
 const minute = 60_000;
+const dayMillis = 86_400_000;
 const cache = new Map();
 const eventLabels = {
   PushEvent: "Pushed changes to",
@@ -37,9 +38,8 @@ function parseCalendar(html) {
   }
 
   const days = [...cells.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-365);
-  const oneDay = 86_400_000;
   if (days.length !== 365 || days.some((day, i) => !count(day.count) ||
-      (i > 0 && Date.parse(day.date) - Date.parse(days[i - 1].date) !== oneDay))) {
+      (i > 0 && Date.parse(day.date) - Date.parse(days[i - 1].date) !== dayMillis))) {
     throw new Error("Incomplete GitHub calendar");
   }
   return { days, total: days.reduce((sum, day) => sum + day.count, 0) };
@@ -75,23 +75,101 @@ async function githubEvents() {
     }));
 }
 
+function leetcodeCalendar(calendars, today) {
+  const submissionsByDay = new Map();
+  try {
+    for (const rawCalendar of calendars) {
+      if (typeof rawCalendar !== "string") return;
+      const calendar = JSON.parse(rawCalendar);
+      if (!calendar || typeof calendar !== "object" || Array.isArray(calendar)) return;
+      for (const [timestamp, value] of Object.entries(calendar)) {
+        const time = Number(timestamp) * 1000;
+        if (!/^\d+$/.test(timestamp) || !Number.isFinite(new Date(time).getTime()) || !count(value)) return;
+        const date = new Date(time).toISOString().slice(0, 10);
+        submissionsByDay.set(date, value);
+      }
+    }
+  } catch {
+    return;
+  }
+
+  const lastDay = Date.parse(today.toISOString().slice(0, 10));
+  let total = 0;
+  let activeDays = 0;
+  let maxStreak = 0;
+  let streak = 0;
+  const days = Array.from({ length: 365 }, (_, index) => {
+    const date = new Date(lastDay - (364 - index) * dayMillis).toISOString().slice(0, 10);
+    const submissions = submissionsByDay.get(date) ?? 0;
+    total += submissions;
+    if (submissions > 0) activeDays++;
+    streak = submissions > 0 ? streak + 1 : 0;
+    maxStreak = Math.max(maxStreak, streak);
+    const level = [1, 3, 6, 10].filter(threshold => submissions >= threshold).length;
+    return { date, count: submissions, level };
+  });
+  return { days, total, activeDays, maxStreak };
+}
+
 async function leetcodeStats() {
+  const today = new Date();
+  const year = today.getUTCFullYear();
   const response = await request("https://leetcode.com/graphql/", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      query: "query ProfileStats($username: String!) { matchedUser(username: $username) { submitStatsGlobal { acSubmissionNum { difficulty count } } } }",
-      variables: { username },
+      query: `query ProfileStats($username: String!, $year: Int!, $previous: Int!) {
+        matchedUser(username: $username) {
+          profile { ranking }
+          submitStatsGlobal {
+            acSubmissionNum { difficulty count }
+            totalSubmissionNum { difficulty submissions }
+          }
+          current: userCalendar(year: $year) { submissionCalendar }
+          previous: userCalendar(year: $previous) { submissionCalendar }
+        }
+        recentAcSubmissionList(username: $username, limit: 5) { title titleSlug timestamp }
+      }`,
+      variables: { username, year, previous: year - 1 },
     }),
   });
   const { data } = await response.json();
-  const entries = data?.matchedUser?.submitStatsGlobal?.acSubmissionNum;
-  if (!Array.isArray(entries)) throw new Error("Invalid LeetCode profile statistics");
+  const profile = data?.matchedUser;
+  if (!profile) throw new Error("Invalid LeetCode profile");
   const stats = {};
-  for (const { difficulty, count: total } of entries) {
-    if (["All", "Easy", "Medium", "Hard"].includes(difficulty) && count(total)) {
-      stats[difficulty.toLowerCase()] = total;
+  const submissions = profile.submitStatsGlobal;
+  if (Array.isArray(submissions?.acSubmissionNum)) {
+    for (const entry of submissions.acSubmissionNum) {
+      const { difficulty, count: total } = entry ?? {};
+      if (["All", "Easy", "Medium", "Hard"].includes(difficulty) && count(total)) {
+        stats[difficulty.toLowerCase()] = total;
+      }
     }
+  }
+  const totalSubmissions = Array.isArray(submissions?.totalSubmissionNum)
+    ? submissions.totalSubmissionNum.find(entry => entry?.difficulty === "All")?.submissions
+    : undefined;
+  if (count(totalSubmissions)) stats.totalSubmissions = totalSubmissions;
+  const ranking = profile.profile?.ranking;
+  if (count(ranking) && ranking > 0) stats.ranking = ranking;
+  const calendar = leetcodeCalendar(
+    [profile.previous?.submissionCalendar, profile.current?.submissionCalendar], today
+  );
+  if (calendar) stats.calendar = calendar;
+  if (Array.isArray(data.recentAcSubmissionList)) {
+    const recent = data.recentAcSubmissionList
+      .filter(entry => entry && typeof entry.title === "string" && entry.title.trim() &&
+        /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.titleSlug || "") &&
+        /^\d+$/.test(entry.timestamp) && Number(entry.timestamp) > 0 &&
+        Number.isFinite(new Date(Number(entry.timestamp) * 1000).getTime()))
+      .sort((a, b) => Number(b.timestamp) - Number(a.timestamp))
+      .slice(0, 5)
+      .map(entry => ({
+        title: entry.title,
+        slug: entry.titleSlug,
+        date: new Date(Number(entry.timestamp) * 1000).toISOString(),
+      }));
+    if (recent.length || data.recentAcSubmissionList.length === 0) stats.recent = recent;
   }
   if (!Object.keys(stats).length) throw new Error("LeetCode metrics missing");
   return stats;

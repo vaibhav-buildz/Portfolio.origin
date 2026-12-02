@@ -10,25 +10,31 @@ if (activityDashboard) {
   const number = new Intl.NumberFormat("en");
   const month = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
   const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
+  const dateTime = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" });
   const github = activityDashboard.querySelector("[data-github]");
   const leetcode = activityDashboard.querySelector("[data-leetcode]");
+  const calendarTemplate = activityDashboard.querySelector("#activity-calendar-template");
+  const difficulties = [["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]];
 
-  function metric(list, label, value) {
+  function metric(list, label, value, { prefix = "", suffix = "" } = {}) {
     if (!Number.isSafeInteger(value) || value < 0) return;
     const item = document.createElement("div");
     const name = document.createElement("dt");
     const count = document.createElement("dd");
     name.textContent = label;
-    count.textContent = number.format(value);
+    count.textContent = prefix + number.format(value) + suffix;
+    if (prefix === "#") count.className = "activity-metric-rank";
     item.append(name, count);
     list.append(item);
   }
 
-  function renderCalendar(calendar) {
+  function renderCalendar(provider, calendar, unit, heading) {
     const { days, total } = calendar;
-    const panel = github.querySelector(".activity-calendar");
+    const panel = calendarTemplate.content.firstElementChild.cloneNode(true);
     const grid = panel.querySelector(".activity-heatmap");
     const months = panel.querySelector(".activity-months");
+    const scrollArea = panel.querySelector(".activity-calendar-scroll");
+    scrollArea.setAttribute("aria-label", heading);
     const start = new Date(days[0].date).getUTCDay();
     let previousMonth = "";
     let previousColumn = -4;
@@ -49,39 +55,111 @@ if (activityDashboard) {
       cell.dataset.level = day.level;
       cell.style.gridColumn = column;
       cell.style.gridRow = position % 7 + 1;
-      cell.title = `${date.format(new Date(day.date))} · ${number.format(day.count)} contributions`;
+      cell.title = `${date.format(new Date(day.date))} · ${number.format(day.count)} ${unit}`;
       grid.append(cell);
     }
     panel.querySelector("figcaption").textContent =
-      `${number.format(total)} contributions from ${date.format(new Date(days[0].date))} to ${date.format(new Date(days.at(-1).date))}.`;
-    panel.hidden = false;
-    const scrollArea = panel.querySelector(".activity-calendar-scroll");
+      `${number.format(total)} ${unit} from ${date.format(new Date(days[0].date))} to ${date.format(new Date(days.at(-1).date))}.`;
+    provider.querySelector("[data-activity-calendar]").append(panel);
     if (scrollArea.scrollWidth > scrollArea.clientWidth) {
       scrollArea.scrollLeft = scrollArea.scrollWidth;
       panel.querySelector(".activity-scroll-hint").hidden = false;
     }
   }
 
-  function renderEvents(events) {
-    const panel = github.querySelector(".activity-recent");
+  function renderRecent(provider, events, emptyMessage) {
+    const panel = provider.querySelector(".activity-recent");
     const list = panel.querySelector("ul");
     for (const event of events) {
       const item = document.createElement("li");
       const link = document.createElement("a");
       const time = document.createElement("time");
-      link.href = `https://github.com/${event.repo}`;
-      link.textContent = event.repo;
+      link.href = event.href;
+      link.textContent = event.label;
       time.dateTime = event.date;
       time.textContent = date.format(new Date(event.date));
-      item.append(event.action + " ", link, time);
+      if (event.action) item.append(event.action + " ");
+      item.append(link, time);
       list.append(item);
     }
     if (events.length === 0) {
       const item = document.createElement("li");
-      item.textContent = "No recent public development events in GitHub’s feed.";
+      item.textContent = emptyMessage;
       list.append(item);
     }
     panel.hidden = false;
+  }
+
+  function renderSolved(stats, metrics) {
+    const panel = leetcode.querySelector(".activity-solved");
+    const legend = panel.querySelector(".activity-difficulties");
+    const segments = difficulties.map(([key]) => stats[key]);
+    if (!Number.isSafeInteger(stats.all) || segments.some(value => !Number.isSafeInteger(value) || value < 0) ||
+        segments.reduce((sum, value) => sum + value, 0) !== stats.all) {
+      metric(metrics, "Problems solved", stats.all);
+      difficulties.forEach(([key, label]) => metric(metrics, label, stats[key]));
+      return;
+    }
+
+    let offset = 0;
+    let selected;
+    const controls = difficulties.map(([key, label]) => {
+      const arc = panel.querySelector(`circle[data-difficulty="${key}"]`);
+      const share = stats.all === 0 ? 0 : 100 * stats[key] / stats.all;
+      arc.setAttribute("stroke-dasharray", share + " " + (100 - share));
+      arc.setAttribute("stroke-dashoffset", -offset);
+      offset += share;
+
+      const button = document.createElement("button");
+      const name = document.createElement("span");
+      const solved = document.createElement("strong");
+      button.type = "button";
+      button.dataset.difficulty = key;
+      name.textContent = label;
+      solved.textContent = number.format(stats[key]);
+      button.append(name, solved);
+      button.addEventListener("click", () => select(selected === key ? undefined : key));
+      legend.append(button);
+      return { key, arc, button };
+    });
+    function select(key) {
+      selected = key;
+      panel.querySelector(".activity-solved-total strong").textContent = number.format(stats[key ?? "all"]);
+      panel.querySelector(".activity-solved-total span").textContent =
+        key ? difficulties.find(([difficulty]) => difficulty === key)[1] + " solved" : "Total solved";
+      for (const control of controls) {
+        control.arc.classList.toggle("is-muted", Boolean(key && key !== control.key));
+        control.button.setAttribute("aria-pressed", String(key === control.key));
+      }
+    }
+    select();
+    panel.hidden = false;
+  }
+
+  function renderLeetcode(result) {
+    const stats = result.data;
+    const metrics = leetcode.querySelector("dl");
+    renderSolved(stats, metrics);
+    metric(metrics, "Active days · past year", stats.calendar?.activeDays);
+    metric(metrics, "Longest streak · past year", stats.calendar?.maxStreak, { suffix: " days" });
+    metric(metrics, "Total submissions", stats.totalSubmissions);
+    metric(metrics, "Global ranking", stats.ranking, { prefix: "#" });
+    if (stats.calendar) renderCalendar(leetcode, stats.calendar, "submissions", "LeetCode submission heatmap");
+    if (stats.recent) {
+      renderRecent(leetcode, stats.recent.map(entry => ({
+        href: `https://leetcode.com/problems/${entry.slug}/`,
+        label: entry.title,
+        date: entry.date,
+      })), "No recent accepted submissions in LeetCode’s feed.");
+    }
+    const checkedAt = new Date(result.checkedAt);
+    if (Number.isFinite(checkedAt.getTime())) {
+      const updated = leetcode.querySelector(".activity-updated");
+      const time = updated.querySelector("time");
+      time.dateTime = result.checkedAt;
+      time.textContent = dateTime.format(checkedAt);
+      updated.hidden = false;
+    }
   }
 
   function status(panel, results, provider) {
@@ -102,16 +180,16 @@ if (activityDashboard) {
       const ghMetrics = github.querySelector("dl");
       metric(ghMetrics, "Contributions · past year", calendar?.data.total);
       metric(ghMetrics, "Public repositories", repositories?.data);
-      if (calendar) renderCalendar(calendar.data);
-      if (events) renderEvents(events.data);
+      if (calendar) renderCalendar(github, calendar.data, "contributions", "GitHub contribution heatmap");
+      if (events) renderRecent(github, events.data.map(event => ({
+        href: `https://github.com/${event.repo}`,
+        label: event.repo,
+        action: event.action,
+        date: event.date,
+      })), "No recent public development events in GitHub’s feed.");
       status(github, [calendar, repositories, events], "GitHub");
 
-      const lcMetrics = leetcode.querySelector("dl");
-      const solved = data.leetcode?.data;
-      metric(lcMetrics, "Problems solved", solved?.all);
-      metric(lcMetrics, "Easy", solved?.easy);
-      metric(lcMetrics, "Medium", solved?.medium);
-      metric(lcMetrics, "Hard", solved?.hard);
+      if (data.leetcode) renderLeetcode(data.leetcode);
       status(leetcode, [data.leetcode], "LeetCode");
     } catch {
       status(github, [null], "GitHub");

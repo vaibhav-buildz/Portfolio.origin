@@ -1,21 +1,40 @@
 function initCertificateSlider(root, certificates) {
   const stage = root.querySelector(".certificate-stage");
-  const caption = root.querySelector(".certificate-caption");
+  const caption = root.querySelector(".certificate-info");
   const title = caption.querySelector("h3");
   const details = caption.querySelector("p");
   const counter = root.querySelector(".certificate-counter");
-  const pagination = root.querySelector(".certificate-pagination");
   const previous = root.querySelector("[data-previous]");
   const next = root.querySelector("[data-next]");
   const autoplayButton = root.querySelector("[data-autoplay]");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const total = certificates.length;
-  let active = Math.max(0, certificates.findIndex(certificate => certificate.pdf));
+  const firstPreview = certificates.findIndex(certificate => certificate.pdf);
+  const firstPreviewGroup = certificates.findIndex((_, index) =>
+    index >= 2 && index + 2 < total && certificates.slice(index - 2, index + 3).every(certificate => certificate.pdf)
+  );
+  let active = firstPreviewGroup >= 0 ? firstPreviewGroup : Math.max(0, firstPreview);
   let autoplay = true;
   let inView = false;
   let timer;
   let drag;
   let suppressClick = false;
+
+  function showIssuerCard(slide, certificate) {
+    slide.classList.add("certificate-issuer-slide");
+    const card = document.createElement("span");
+    card.className = "certificate-issuer-card";
+    const issuer = document.createElement("span");
+    issuer.className = "certificate-issuer";
+    issuer.textContent = certificate.issuer;
+    const name = document.createElement("strong");
+    name.textContent = certificate.title;
+    const date = document.createElement("span");
+    date.className = "certificate-issuer-date";
+    date.textContent = certificate.date ?? "";
+    card.append(issuer, name, date);
+    slide.replaceChildren(card);
+  }
 
   const slides = certificates.map((certificate, index) => {
     const slide = document.createElement(certificate.pdf ? "a" : "button");
@@ -27,31 +46,19 @@ function initCertificateSlider(root, certificates) {
       slide.target = "_blank";
       slide.rel = "noopener noreferrer";
       const preview = document.createElement("img");
-      preview.src = "certificates/previews/" + certificate.pdf.replace(/\.pdf$/i, ".jpg");
       preview.alt = "";
       preview.draggable = false;
       preview.loading = "lazy";
       preview.decoding = "async";
+      preview.addEventListener("error", () => showIssuerCard(slide, certificate), { once: true });
+      preview.src = "certificates/previews/" + certificate.pdf.replace(/\.pdf$/i, ".jpg");
       slide.append(preview);
     } else {
       slide.type = "button";
-      const unavailable = document.createElement("span");
-      unavailable.className = "certificate-unavailable";
-      unavailable.textContent = "PDF preview unavailable";
-      slide.append(unavailable);
+      showIssuerCard(slide, certificate);
     }
     stage.append(slide);
     return slide;
-  });
-
-  const dots = certificates.map((certificate, index) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "certificate-dot";
-    dot.setAttribute("aria-label", "Show " + certificate.title);
-    dot.addEventListener("click", () => select(index));
-    pagination.append(dot);
-    return dot;
   });
 
   function scheduleAutoplay() {
@@ -78,18 +85,17 @@ function initCertificateSlider(root, certificates) {
       const halfway = Math.floor(total / 2);
       const offset = (slideIndex - active + total + halfway) % total - halfway;
       const centered = offset === 0;
-      slide.style.setProperty("--position", Math.max(-2, Math.min(2, offset)));
+      slide.style.setProperty("--position", Math.max(-3, Math.min(3, offset)));
       slide.dataset.position = offset;
-      slide.setAttribute("aria-hidden", String(Math.abs(offset) > 1));
+      slide.setAttribute("aria-hidden", String(Math.abs(offset) > 2));
       slide.tabIndex = centered && certificates[slideIndex].pdf ? 0 : -1;
       slide.setAttribute("aria-label", (centered
-        ? (certificate.pdf ? "Open PDF for " : "PDF preview unavailable for ")
+        ? (certificate.pdf ? "Open PDF for " : "Certificate details for ")
         : "Focus certificate ") + certificates[slideIndex].title);
       if (!certificates[slideIndex].pdf) slide.setAttribute("aria-disabled", String(centered));
-      if (Math.abs(offset) <= 1 && slide.firstElementChild instanceof HTMLImageElement) {
+      if (Math.abs(offset) <= 2 && slide.firstElementChild instanceof HTMLImageElement) {
         slide.firstElementChild.loading = "eager";
       }
-      dots[slideIndex].setAttribute("aria-current", centered ? "true" : "false");
     });
     if (focusedSlide) (certificate.pdf ? slides[active] : next).focus({ preventScroll: true });
     scheduleAutoplay();

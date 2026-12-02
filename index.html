@@ -56,13 +56,13 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
     <!-- Preload critical resources -->
-    <link rel="preload" href="neo-styles.css?v=4" as="style">
+    <link rel="preload" href="neo-styles.css?v=5" as="style">
     <link rel="preload"
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@400;700&display=swap"
         as="style">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="neo-styles.css?v=4">
+    <link rel="stylesheet" href="neo-styles.css?v=5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=1"
         media="print" onload="this.media='all'">
     <noscript>
@@ -354,19 +354,7 @@
                         </header>
                         <p class="activity-status" role="status">Loading GitHub activity…</p>
                         <dl class="activity-metrics"></dl>
-                        <figure class="activity-calendar" hidden>
-                            <div class="activity-calendar-scroll" tabindex="0" aria-label="Scrollable GitHub contribution heatmap">
-                                <div class="activity-months" aria-hidden="true"></div>
-                                <div class="activity-heatmap" aria-hidden="true"></div>
-                            </div>
-                            <div class="activity-calendar-footer">
-                                <figcaption></figcaption>
-                                <div class="activity-legend" aria-hidden="true">
-                                    Less <span class="activity-day" data-level="0"></span><span class="activity-day" data-level="1"></span><span class="activity-day" data-level="2"></span><span class="activity-day" data-level="3"></span><span class="activity-day" data-level="4"></span> More
-                                </div>
-                                <p class="activity-scroll-hint" hidden>Scroll sideways to view earlier months.</p>
-                            </div>
-                        </figure>
+                        <div data-activity-calendar></div>
                         <div class="activity-recent" hidden>
                             <h4>Recent public development activity</h4>
                             <ul></ul>
@@ -378,9 +366,47 @@
                             <a class="portfolio-link" href="https://leetcode.com/u/vaibhav-buildz/">LeetCode profile</a>
                         </header>
                         <p class="activity-status" role="status">Loading LeetCode activity…</p>
-                        <dl class="activity-metrics"></dl>
+                        <div class="activity-summary">
+                            <div class="activity-solved" hidden>
+                                <div class="activity-solved-ring">
+                                    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                                        <circle class="activity-ring-track" cx="50" cy="50" r="42"></circle>
+                                        <circle data-difficulty="easy" cx="50" cy="50" r="42" pathLength="100"></circle>
+                                        <circle data-difficulty="medium" cx="50" cy="50" r="42" pathLength="100"></circle>
+                                        <circle data-difficulty="hard" cx="50" cy="50" r="42" pathLength="100"></circle>
+                                    </svg>
+                                    <div class="activity-solved-total" aria-live="polite">
+                                        <strong></strong>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="activity-difficulties" role="group" aria-label="Filter the solved problems chart by difficulty"></div>
+                            </div>
+                            <dl class="activity-metrics"></dl>
+                        </div>
+                        <div data-activity-calendar></div>
+                        <div class="activity-recent" hidden>
+                            <h4>Recent accepted submissions</h4>
+                            <ul></ul>
+                        </div>
+                        <p class="activity-updated" hidden>Last updated <time></time></p>
                     </article>
                 </div>
+                <template id="activity-calendar-template">
+                    <figure class="activity-calendar">
+                        <div class="activity-calendar-scroll" tabindex="0">
+                            <div class="activity-months" aria-hidden="true"></div>
+                            <div class="activity-heatmap" aria-hidden="true"></div>
+                        </div>
+                        <div class="activity-calendar-footer">
+                            <figcaption></figcaption>
+                            <div class="activity-legend" aria-hidden="true">
+                                Less <span class="activity-day" data-level="0"></span><span class="activity-day" data-level="1"></span><span class="activity-day" data-level="2"></span><span class="activity-day" data-level="3"></span><span class="activity-day" data-level="4"></span> More
+                            </div>
+                            <p class="activity-scroll-hint" hidden>Scroll sideways to view earlier months.</p>
+                        </div>
+                    </figure>
+                </template>
             </section>
 
             <section class="section" id="projects">
@@ -394,23 +420,26 @@
                     <div class="certificate-viewport">
                         <div class="certificate-stage"></div>
                     </div>
-                    <div class="certificate-caption" aria-live="off" aria-atomic="true">
-                        <h3></h3>
-                        <p></p>
-                    </div>
-                    <div class="certificate-controls">
+                    <div class="certificate-toolbar">
                         <button type="button" class="certificate-control" data-previous aria-label="Previous certificate">
                             <i class="fas fa-chevron-left" aria-hidden="true"></i>
                         </button>
-                        <span class="certificate-counter" aria-label="Certificate position"></span>
+                        <div class="certificate-caption">
+                            <div class="certificate-info" aria-live="off" aria-atomic="true">
+                                <h3></h3>
+                                <p></p>
+                            </div>
+                            <div class="certificate-playback">
+                                <span class="certificate-counter" aria-label="Certificate position"></span>
+                                <button type="button" class="certificate-control certificate-autoplay" data-autoplay aria-label="Pause certificate autoplay">
+                                    <i class="fas fa-pause" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
                         <button type="button" class="certificate-control" data-next aria-label="Next certificate">
                             <i class="fas fa-chevron-right" aria-hidden="true"></i>
                         </button>
-                        <button type="button" class="certificate-control certificate-autoplay" data-autoplay aria-label="Pause certificate autoplay">
-                            <i class="fas fa-pause" aria-hidden="true"></i>
-                        </button>
                     </div>
-                    <div class="certificate-pagination" role="group" aria-label="Choose a certificate"></div>
                 </div>
             </section>
 
