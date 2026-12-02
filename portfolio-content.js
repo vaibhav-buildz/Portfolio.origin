@@ -52,7 +52,11 @@ const portfolioCertificates = [
 ];
 
 const portfolioProfile = {
-  about: "I’m a full-stack developer and final-year B.Tech Information Technology student at IEC College of Engineering & Technology. I build end-to-end web applications with Next.js, React, TypeScript, Node.js, Python/FastAPI, and PostgreSQL. Cybersecurity is a secondary interest, particularly web application security and secure development.",
+  about: [
+    "I’m a full-stack developer and final-year B.Tech Information Technology student at IEC College of Engineering & Technology.",
+    "I build end-to-end web applications with Next.js, React, TypeScript, Node.js, Python/FastAPI, and PostgreSQL.",
+    "Cybersecurity is a secondary interest, particularly web application security and secure development.",
+  ],
   skills: {
     "Full Stack": {
       Languages: ["TypeScript", "JavaScript", "Python", "SQL"],

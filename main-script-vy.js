@@ -635,7 +635,7 @@ class TerminalResume {
   }
 
   showAbout(outputElement = this.output) {
-    this.printToOutput(outputElement, portfolioProfile.about, "info");
+    this.printToOutput(outputElement, portfolioProfile.about.join("\n\n"), "info");
   }
 
   wrapWithColor(text, color) {

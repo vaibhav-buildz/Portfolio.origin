@@ -337,7 +337,7 @@
 
             <section class="section" id="about">
                 <h2 class="section-title">ABOUT</h2>
-                <div class="card"><p class="text profile-about"></p></div>
+                <div class="card profile-about"></div>
             </section>
 
             <section class="section journey-section" id="experience">
@@ -530,7 +530,29 @@
     <script src="portfolio-content.js"></script>
     <script>
 
-        document.querySelector('.profile-about').textContent = portfolioProfile.about;
+        const aboutHighlights = {
+            'full-stack developer': 'yellow',
+            'end-to-end web applications': 'cyan',
+            'web application security': 'pink',
+            'secure development': 'green',
+        };
+        const aboutPattern = new RegExp('(' + Object.keys(aboutHighlights).join('|') + ')', 'g');
+        const aboutCard = document.querySelector('.profile-about');
+        for (const text of portfolioProfile.about) {
+            const paragraph = document.createElement('p');
+            paragraph.className = 'text';
+            for (const part of text.split(aboutPattern)) {
+                if (Object.hasOwn(aboutHighlights, part)) {
+                    const highlight = document.createElement('span');
+                    highlight.className = 'highlight highlight-' + aboutHighlights[part];
+                    highlight.textContent = part;
+                    paragraph.append(highlight);
+                } else {
+                    paragraph.append(part);
+                }
+            }
+            aboutCard.append(paragraph);
+        }
         const skillIcons = {
             Languages: 'fas fa-code',
             Frontend: 'fab fa-react',
