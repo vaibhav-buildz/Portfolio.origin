@@ -3189,18 +3189,15 @@ main section[id],
 .activity-dashboard {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
   gap: 1.5rem;
 }
 
 .activity-panel {
   min-width: 0;
   padding: clamp(1rem, 3vw, 2rem);
-  container-type: inline-size;
 }
 
-.activity-panel-header,
-.activity-calendar-footer {
+.activity-panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3209,19 +3206,27 @@ main section[id],
 }
 
 .activity-panel-header h3 { font-size: 1.4rem; }
-.activity-status { margin-top: 0.75rem; }
+.activity-status { margin-top: .5rem; }
+
+.activity-summary:has(.activity-metrics > div, .activity-solved:not([hidden])) {
+  display: grid;
+  container-type: inline-size;
+  gap: .65rem;
+  margin-top: 1rem;
+}
 
 .activity-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: .65rem;
 }
 
 .activity-metrics:empty { display: none; }
 
 .activity-metrics > div {
-  padding: 0.75rem;
+  display: grid;
+  align-content: center;
+  padding: .65rem;
   border: 1px solid var(--border);
 }
 
@@ -3243,14 +3248,13 @@ main section[id],
   grid-template-columns: minmax(6.5rem, .85fr) minmax(0, 1fr);
   align-items: center;
   gap: .65rem;
-  margin-top: 1rem;
 }
 
 .activity-solved-ring {
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  width: min(100%, 9rem);
+  width: min(100%, 7.5rem);
   justify-self: center;
 }
 
@@ -3295,26 +3299,16 @@ main section[id],
   font-family: 'Space Mono', monospace;
 }
 .activity-difficulties button:is(:hover, [aria-pressed="true"]) { border-color: var(--border); }
-.activity-updated { margin-top: .85rem; font-size: .8rem; }
-
-@container (min-width: 32rem) {
-  .activity-summary:has(.activity-solved:not([hidden])) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: .75rem;
-  }
-  .activity-summary:has(.activity-solved:not([hidden])) .activity-metrics { gap: .4rem; }
-  .activity-summary:has(.activity-solved:not([hidden])) .activity-metrics > div { padding: .45rem; }
-  .activity-summary:has(.activity-solved:not([hidden])) .activity-metrics dt { font-size: .75rem; }
-  .activity-summary:has(.activity-solved:not([hidden])) .activity-metrics dd:not(.activity-metric-rank) {
-    font-size: clamp(1rem, 2vw, 1.3rem);
-  }
+.activity-panel-footer {
+  margin-top: .85rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--border);
+  font-size: .8rem;
 }
 
 .activity-calendar,
 .activity-recent {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 
 .activity-calendar-scroll { overflow-x: auto; }
@@ -3348,9 +3342,15 @@ main section[id],
 .activity-heatmap .activity-day:hover { outline: 1px solid var(--text); }
 
 .activity-calendar-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .35rem .65rem;
   margin-top: 0.65rem;
   font-size: 0.8rem;
 }
+
+.activity-calendar-footer .activity-scroll-hint { grid-column: 1 / -1; }
 
 .activity-legend {
   display: inline-flex;
@@ -3360,17 +3360,98 @@ main section[id],
 
 .activity-legend .activity-day { width: 10px; height: 10px; }
 .activity-recent ul { list-style: none; padding: 0; }
+.activity-recent h4 { padding-bottom: .25rem; }
 .activity-recent li { padding: 0.6rem 0; overflow-wrap: anywhere; }
 .activity-recent li + li { border-top: 1px solid var(--border); }
 .activity-recent a { color: inherit; font-weight: 700; }
 .activity-recent time { display: block; font-size: 0.8rem; }
 
+@media (min-width: 901px) {
+  .activity-dashboard { row-gap: 0; }
+
+  .activity-panel {
+    display: grid;
+    grid-row: 1 / span calc(6 + var(--activity-entry-count, 0));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+  }
+
+  .activity-panel-header { grid-row: 1; }
+  .activity-status { grid-row: 2; }
+  .activity-summary { grid-row: 3; }
+  .activity-panel > [data-activity-calendar] { grid-row: 4; }
+  .activity-recent { grid-row: 5 / span calc(1 + var(--activity-entry-count, 0)); }
+  .activity-panel-footer { grid-row: -2 / -1; }
+
+  .activity-recent:not([hidden]),
+  .activity-recent ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+  }
+
+  .activity-recent ul { grid-row: 2 / -1; }
+  .activity-recent li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .25rem .65rem;
+  }
+  .activity-recent time { white-space: nowrap; }
+
+  [data-leetcode] .activity-summary:has(.activity-solved:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .activity-solved:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: .25rem;
+  }
+  .activity-solved-ring { width: min(100%, 6.8rem); }
+  .activity-difficulties { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .activity-difficulties button {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .1rem .2rem;
+    padding: .2rem;
+    font-size: .72rem;
+  }
+  .activity-difficulties button::before { flex-basis: 5px; height: 5px; }
+  .activity-difficulties button strong { margin-inline: 0; }
+  [data-leetcode] .activity-summary:has(.activity-solved:not([hidden])) .activity-metrics { gap: .4rem; }
+  [data-leetcode] .activity-summary:has(.activity-solved:not([hidden])) .activity-metrics > div { padding: .45rem; }
+  [data-leetcode] .activity-summary:has(.activity-solved:not([hidden])) .activity-metrics dt { font-size: .75rem; }
+  [data-leetcode] .activity-summary:has(.activity-solved:not([hidden])) .activity-metrics dd:not(.activity-metric-rank) {
+    font-size: clamp(.9rem, 1.55vw, 1.3rem);
+  }
+
+  @container (min-width: 30rem) {
+    .activity-solved:not([hidden]) {
+      grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 1fr);
+      gap: .45rem;
+    }
+    .activity-difficulties { grid-template-columns: minmax(0, 1fr); }
+    .activity-difficulties button {
+      justify-content: start;
+      flex-wrap: nowrap;
+      gap: .4rem;
+      font-size: .875rem;
+    }
+    .activity-difficulties button strong { margin-left: auto; }
+  }
+}
+
 @media (max-width: 900px) {
   .activity-dashboard { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (min-width: 901px) and (max-width: 1150px) {
+  .activity-metrics .activity-metric-rank { font-size: .8rem; }
+}
+
 @media (max-width: 480px) {
   #activity .section-title { font-size: clamp(1rem, 5.2vw, 1.25rem); }
+  .activity-calendar-footer { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 360px) {

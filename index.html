@@ -56,13 +56,13 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
     <!-- Preload critical resources -->
-    <link rel="preload" href="neo-styles.css?v=5" as="style">
+    <link rel="preload" href="neo-styles.css?v=6" as="style">
     <link rel="preload"
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@400;700&display=swap"
         as="style">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="neo-styles.css?v=5">
+    <link rel="stylesheet" href="neo-styles.css?v=6">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=1"
         media="print" onload="this.media='all'">
     <noscript>
@@ -353,12 +353,15 @@
                             <a class="portfolio-link" href="https://github.com/vaibhav-buildz">GitHub profile</a>
                         </header>
                         <p class="activity-status" role="status">Loading GitHub activity…</p>
-                        <dl class="activity-metrics"></dl>
+                        <div class="activity-summary">
+                            <dl class="activity-metrics"></dl>
+                        </div>
                         <div data-activity-calendar></div>
                         <div class="activity-recent" hidden>
                             <h4>Recent public development activity</h4>
                             <ul></ul>
                         </div>
+                        <footer class="activity-panel-footer" hidden>Last updated <time></time></footer>
                     </article>
                     <article class="card activity-panel" data-leetcode>
                         <header class="activity-panel-header">
@@ -389,7 +392,7 @@
                             <h4>Recent accepted submissions</h4>
                             <ul></ul>
                         </div>
-                        <p class="activity-updated" hidden>Last updated <time></time></p>
+                        <footer class="activity-panel-footer" hidden>Last updated <time></time></footer>
                     </article>
                 </div>
                 <template id="activity-calendar-template">

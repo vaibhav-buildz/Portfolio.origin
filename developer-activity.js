@@ -13,6 +13,7 @@ if (activityDashboard) {
   const dateTime = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" });
   const github = activityDashboard.querySelector("[data-github]");
   const leetcode = activityDashboard.querySelector("[data-leetcode]");
+  const dashboardGrid = activityDashboard.querySelector(".activity-dashboard");
   const calendarTemplate = activityDashboard.querySelector("#activity-calendar-template");
   const difficulties = [["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]];
 
@@ -72,14 +73,16 @@ if (activityDashboard) {
     const list = panel.querySelector("ul");
     for (const event of events) {
       const item = document.createElement("li");
+      const summary = document.createElement("div");
       const link = document.createElement("a");
       const time = document.createElement("time");
       link.href = event.href;
       link.textContent = event.label;
       time.dateTime = event.date;
       time.textContent = date.format(new Date(event.date));
-      if (event.action) item.append(event.action + " ");
-      item.append(link, time);
+      if (event.action) summary.append(event.action + " ");
+      summary.append(link);
+      item.append(summary, time);
       list.append(item);
     }
     if (events.length === 0) {
@@ -136,8 +139,7 @@ if (activityDashboard) {
     panel.hidden = false;
   }
 
-  function renderLeetcode(result) {
-    const stats = result.data;
+  function renderLeetcode(stats) {
     const metrics = leetcode.querySelector("dl");
     renderSolved(stats, metrics);
     metric(metrics, "Active days · past year", stats.calendar?.activeDays);
@@ -145,21 +147,17 @@ if (activityDashboard) {
     metric(metrics, "Total submissions", stats.totalSubmissions);
     metric(metrics, "Global ranking", stats.ranking, { prefix: "#" });
     if (stats.calendar) renderCalendar(leetcode, stats.calendar, "submissions", "LeetCode submission heatmap");
-    if (stats.recent) {
-      renderRecent(leetcode, stats.recent.map(entry => ({
-        href: `https://leetcode.com/problems/${entry.slug}/`,
-        label: entry.title,
-        date: entry.date,
-      })), "No recent accepted submissions in LeetCode’s feed.");
-    }
-    const checkedAt = new Date(result.checkedAt);
-    if (Number.isFinite(checkedAt.getTime())) {
-      const updated = leetcode.querySelector(".activity-updated");
-      const time = updated.querySelector("time");
-      time.dateTime = result.checkedAt;
-      time.textContent = dateTime.format(checkedAt);
-      updated.hidden = false;
-    }
+  }
+
+  function renderUpdated(provider, results) {
+    const latest = Math.max(...results.map(result => Date.parse(result?.checkedAt)).filter(Number.isFinite));
+    if (!Number.isFinite(latest)) return;
+    const footer = provider.querySelector(".activity-panel-footer");
+    const time = footer.querySelector("time");
+    const checkedAt = new Date(latest);
+    time.dateTime = checkedAt.toISOString();
+    time.textContent = dateTime.format(checkedAt);
+    footer.hidden = false;
   }
 
   function status(panel, results, provider) {
@@ -181,15 +179,35 @@ if (activityDashboard) {
       metric(ghMetrics, "Contributions · past year", calendar?.data.total);
       metric(ghMetrics, "Public repositories", repositories?.data);
       if (calendar) renderCalendar(github, calendar.data, "contributions", "GitHub contribution heatmap");
-      if (events) renderRecent(github, events.data.map(event => ({
+      const githubEntries = events?.data;
+      const leetcodeEntries = data.leetcode?.data.recent;
+      const sharedCount = githubEntries?.length && leetcodeEntries?.length
+        ? Math.min(githubEntries.length, leetcodeEntries.length)
+        : undefined;
+      const shownGithub = sharedCount ? githubEntries.slice(0, sharedCount) : githubEntries;
+      const shownLeetcode = sharedCount ? leetcodeEntries.slice(0, sharedCount) : leetcodeEntries;
+      const listRows = Math.max(shownGithub ? Math.max(1, shownGithub.length) : 0,
+        shownLeetcode ? Math.max(1, shownLeetcode.length) : 0);
+      dashboardGrid.style.setProperty("--activity-entry-count", listRows);
+
+      if (shownGithub) renderRecent(github, shownGithub.map(event => ({
         href: `https://github.com/${event.repo}`,
         label: event.repo,
         action: event.action,
         date: event.date,
       })), "No recent public development events in GitHub’s feed.");
+      renderUpdated(github, [calendar, repositories, events]);
       status(github, [calendar, repositories, events], "GitHub");
 
-      if (data.leetcode) renderLeetcode(data.leetcode);
+      if (data.leetcode) {
+        renderLeetcode(data.leetcode.data);
+        if (shownLeetcode) renderRecent(leetcode, shownLeetcode.map(entry => ({
+          href: `https://leetcode.com/problems/${entry.slug}/`,
+          label: entry.title,
+          date: entry.date,
+        })), "No recent accepted submissions in LeetCode’s feed.");
+        renderUpdated(leetcode, [data.leetcode]);
+      }
       status(leetcode, [data.leetcode], "LeetCode");
     } catch {
       status(github, [null], "GitHub");
