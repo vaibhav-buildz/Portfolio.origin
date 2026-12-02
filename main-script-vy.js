@@ -195,7 +195,7 @@ class TerminalResume {
       "help",
       "about",
       "skills",
-      "experience",
+      "activity",
       "education",
       "certificates",
       "contact",
@@ -450,8 +450,8 @@ class TerminalResume {
       case "about":
         this.showAbout(outputElement);
         break;
-      case "experience":
-        this.showExperience(outputElement);
+      case "activity":
+        this.showActivity(outputElement);
         break;
       case "education":
         this.showEducation(outputElement);
@@ -561,9 +561,9 @@ class TerminalResume {
       this.wrapWithColor("• skills", "#98fb98") +
       "     " +
       this.wrapWithColor("View my technical expertise\n", "#ffffff") +
-      this.wrapWithColor("• experience", "#98fb98") +
+      this.wrapWithColor("• activity", "#98fb98") +
       " " +
-      this.wrapWithColor("Show my work history\n", "#ffffff") +
+      this.wrapWithColor("Show GitHub and LeetCode activity\n", "#ffffff") +
       this.wrapWithColor("• education", "#98fb98") +
       "  " +
       this.wrapWithColor("View my educational background\n", "#ffffff") +
@@ -708,10 +708,34 @@ class TerminalResume {
     return Promise.resolve();
   }
 
-  showExperience(outputElement = this.output) {
-    const timeline = portfolioProfile.journey
-      .map(entry => [entry.period, entry.title, entry.detail].join(" · ")).join("\n");
-    this.printToOutput(outputElement, timeline, "info");
+  async showActivity(outputElement = this.output) {
+    const output = document.createElement("div");
+    const status = document.createElement("p");
+    status.textContent = "Loading developer activity…";
+    const dashboard = document.createElement("a");
+    dashboard.href = "index.html#activity";
+    dashboard.textContent = "Open Developer Activity dashboard";
+    output.className = "terminal-profile-links";
+    output.append(status, dashboard);
+    outputElement.appendChild(output);
+    try {
+      const { github, leetcode } = await loadDeveloperActivity();
+      const metrics = [
+        ["GitHub contributions (past year)", github.calendar?.data.total, github.calendar?.stale],
+        ["Public repositories", github.repositories?.data, github.repositories?.stale],
+        ["LeetCode problems solved", leetcode?.data.all, leetcode?.stale],
+      ];
+      const lines = [];
+      for (const [label, value, stale] of metrics) {
+        if (Number.isSafeInteger(value)) {
+          lines.push(label + ": " + value.toLocaleString() + (stale ? " (cached)" : ""));
+        }
+      }
+      status.textContent = lines.join("\n") || "Developer activity is temporarily unavailable.";
+    } catch {
+      status.textContent = "Developer activity is temporarily unavailable.";
+    }
+    this.scrollToBottom(outputElement.closest(".terminal-content"));
   }
 
   showEducation(outputElement = this.output) {
@@ -1484,7 +1508,7 @@ class TerminalResume {
     const mainCommands = [
       { cmd: "about", desc: "Display professional summary" },
       { cmd: "skills", desc: "View technical expertise" },
-      { cmd: "experience", desc: "Show work history" },
+      { cmd: "activity", desc: "View developer activity" },
     ];
 
     mainCommands.forEach((item) => {

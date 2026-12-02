@@ -53,7 +53,7 @@ const portfolioCertificates = [
 
 const portfolioProfile = {
   about: [
-    "I’m a full-stack developer and final-year B.Tech Information Technology student at IEC College of Engineering & Technology in Greater Noida. I build end-to-end web applications, working from the interface and API through to the database. My main stack includes Next.js, React, TypeScript, Node.js, Python/FastAPI, and PostgreSQL.",
+    "I’m a full-stack developer and final-year B.Tech Information Technology student at IEC College of Engineering & Technology in Greater Noida, where I enrolled in September 2023. I completed 12th Standard at St Francis School in Kaushambi in 2023. I build end-to-end web applications, working from the interface and API through to the database. My main stack includes Next.js, React, TypeScript, Node.js, Python/FastAPI, and PostgreSQL.",
     "I built Techmon as a social platform for students in technology, with real-time messaging, notifications, and content discovery. I’m also building FormSetu, which uses the Gemini API and Supabase to help users create and distribute forms. For CloudPilot, I’m exploring how historical workload data can inform CPU and memory allocation in cloud environments.",
     "Cybersecurity is a secondary interest, with a focus on web application security and secure development. I study the OWASP Top 10 and how practices like input validation, authentication, and role-based access control fit into everyday application development.",
   ],
@@ -65,28 +65,18 @@ const portfolioProfile = {
     ],
     Languages: ["TypeScript", "JavaScript", "Python", "SQL"],
     "Core CS": ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
-    "Tools & Cloud": ["Git", "GitHub", "Docker", "AWS", "Vercel"],
+    "Tools & Cloud": ["Git", "GitHub", "Docker", "AWS", "Vercel", "VS Code", "Antigravity", "Codex", "Ollama"],
     "Cybersecurity Fundamentals": [
       "Ethical Hacking Fundamentals", "Web Application Security", "OWASP Top 10",
       "Networking Fundamentals", "Kali Linux", "Nmap", "Bash", "Security Scripting",
     ],
     "Secure Development": ["JWT", "OAuth 2.0", "RBAC", "Secure Coding", "Input Validation"],
   },
-  journey: [
-    { period: "2022–2023", title: "12th Standard", detail: "St Francis School · Kaushambi, India" },
-    { period: "September 2023–Present", title: "B.Tech in Information Technology", detail: "IEC College of Engineering & Technology · Greater Noida, India" },
-    ...["Blazion", "Techmon", "FormSetu", "CloudPilot"].map(title => {
-      const project = portfolioProjects.find(project => project.title === title);
-      return { period: project.period, title, detail: project.subtitle };
-    }),
-    { period: "July 2026", title: "Learn Ethical Hacking From Scratch", detail: "Completed Udemy coursework in ethical hacking fundamentals" },
-  ],
   links: [
     ["GitHub", "https://github.com/vaibhav-buildz", "fab fa-github"],
     ["LinkedIn", "https://www.linkedin.com/in/vaibhav9935", "fab fa-linkedin"],
     ["LeetCode", "https://leetcode.com/u/vaibhav-buildz/", "fas fa-code"],
     ["Email", "mailto:vaibhav993548@gmail.com", "fas fa-envelope"],
-    ["Portfolio", "https://my-storytelling-portfolio.vercel.app/", "fas fa-globe"],
   ],
 };
 

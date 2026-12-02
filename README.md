@@ -1,26 +1,17 @@
 # Atrangi Portfolio
 
-Welcome to my 3D Interactive Portfolio!
-
-This portfolio showcases my professional journey, projects, and skills in a unique, interactive experience featuring a 3D pirate-themed map layout.
+Vaibhav Yadav’s portfolio, built with HTML, CSS, and JavaScript.
 
 ## Features
 
-*   **Interactive 3D Map:** Explore my career journey through an engaging 3D map interface.
-*   **Terminal Simulation:** A sleek terminal interface for viewing skills and information.
-*   **Dynamic Animations:** Smooth transitions and engaging CSS/JS animations.
-
-## Technologies Used
-
-*   HTML5
-*   CSS3 (Custom styling, variables, animations)
-*   JavaScript (DOM manipulation, event handling)
-*   3D libraries/techniques
+- **Developer Activity:** A GitHub contribution heatmap, public development activity, and LeetCode progress.
+- **Terminal résumé:** Run `activity`, `projects`, `skills`, or `help`.
+- **Portfolio:** Selected projects, skills, certificates, and a downloadable résumé.
 
 ## Local Development
 
 To run this project locally:
 
-1.  Clone this repository.
-2.  Serve the directory using a local web server. For example: `npx serve . -l 3000`
-3.  Open `http://localhost:3000` in your web browser.
+Run `npx vercel dev` to serve the site and its same-origin `/api/activity` function. A static-only preview can display the portfolio and profile links, while the activity stats require the function.
+
+The function reads GitHub’s public contribution calendar and REST API, plus LeetCode’s profile GraphQL endpoint. Successful responses are cached for 15 minutes. Individual metrics are omitted if their source fails and no recent cached result is available. The LeetCode panel omits SQL totals because the profile response does not provide a verified SQL-only count.

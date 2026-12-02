@@ -56,13 +56,13 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
     <!-- Preload critical resources -->
-    <link rel="preload" href="neo-styles.css?v=3" as="style">
+    <link rel="preload" href="neo-styles.css?v=4" as="style">
     <link rel="preload"
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@400;700&display=swap"
         as="style">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="neo-styles.css?v=3">
+    <link rel="stylesheet" href="neo-styles.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=1"
         media="print" onload="this.media='all'">
     <noscript>
@@ -71,10 +71,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@400;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css?v=1">
 
     <!-- External JavaScript -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <!-- Structured Data / JSON-LD -->
     <script type="application/ld+json">
@@ -160,9 +158,9 @@
                     <div class="checkpoint-dot"></div>
                     <span class="checkpoint-label">About</span>
                 </div>
-                <div class="checkpoint" data-section="experience">
+                <div class="checkpoint" data-section="activity">
                     <div class="checkpoint-dot"></div>
-                    <span class="checkpoint-label">Journey</span>
+                    <span class="checkpoint-label">Activity</span>
                 </div>
                 <div class="checkpoint" data-section="projects">
                     <div class="checkpoint-dot"></div>
@@ -187,7 +185,7 @@
                 <a href="#hero" class="nav-brand" aria-label="Vaibhav Yadav home">VY</a>
                 <div class="nav-right">
                     <a href="#about" class="nav-link">About</a>
-                    <a href="#experience" class="nav-link">Journey</a>
+                    <a href="#activity" class="nav-link">Activity</a>
                     <a href="#projects" class="nav-link">Projects</a>
                     <a href="#skills" class="nav-link">Skills</a>
                     <a href="#certificates" class="nav-link">Certificates</a>
@@ -340,113 +338,42 @@
                 <div class="card profile-about"></div>
             </section>
 
-            <section class="section journey-section" id="experience">
-                <h2 class="section-title-center">My Journey</h2>
-                <div class="journey-container">
-                    <div class="journey-timeline" tabindex="0" aria-label="Journey timeline">
-                        <h3 class="timeline-header">Journey Timeline</h3>
-                        <ol class="timeline-list"></ol>
-                    </div>
-                    <div class="journey-timeline-back">
-                        <svg class="treasure-map-svg" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Aged paper background -->
-                            <rect width="400" height="600" fill="#f4e7d7" />
-
-                            <!-- Compass Rose -->
-                            <g transform="translate(320, 80)">
-                                <circle cx="0" cy="0" r="35" fill="none" stroke="#8B4513" stroke-width="2" />
-                                <circle cx="0" cy="0" r="30" fill="none" stroke="#8B4513" stroke-width="1" />
-                                <!-- N -->
-                                <polygon points="0,-30 5,-10 -5,-10" fill="#D2691E" />
-                                <!-- S -->
-                                <polygon points="0,30 5,10 -5,10" fill="#8B4513" />
-                                <!-- E -->
-                                <polygon points="30,0 10,5 10,-5" fill="#8B4513" />
-                                <!-- W -->
-                                <polygon points="-30,0 -10,5 -10,-5" fill="#8B4513" />
-                                <text x="0" y="-40" text-anchor="middle" font-size="16" font-weight="bold"
-                                    fill="#8B4513">N</text>
-                            </g>
-
-                            <!-- Dotted path route -->
-                            <path d="M 80,150 Q 120,200 100,250 T 140,350 Q 160,400 200,420" stroke="#D2691E"
-                                stroke-width="3" fill="none" stroke-dasharray="8,8" stroke-linecap="round" />
-
-                            <!-- Location markers -->
-                            <circle cx="80" cy="150" r="8" fill="#8B4513" stroke="#654321" stroke-width="2" />
-                            <circle cx="100" cy="250" r="8" fill="#8B4513" stroke="#654321" stroke-width="2" />
-                            <circle cx="140" cy="350" r="8" fill="#8B4513" stroke="#654321" stroke-width="2" />
-
-                            <!-- X marks the spot -->
-                            <g transform="translate(200, 420)">
-                                <circle cx="0" cy="0" r="25" fill="#FFD700" opacity="0.3" />
-                                <line x1="-15" y1="-15" x2="15" y2="15" stroke="#DC143C" stroke-width="4"
-                                    stroke-linecap="round" />
-                                <line x1="15" y1="-15" x2="-15" y2="15" stroke="#DC143C" stroke-width="4"
-                                    stroke-linecap="round" />
-                            </g>
-
-                            <!-- Mountains -->
-                            <g opacity="0.4">
-                                <polygon points="250,200 270,150 290,200" fill="#8B4513" />
-                                <polygon points="280,200 300,160 320,200" fill="#A0522D" />
-                                <polygon points="220,220 245,170 270,220" fill="#8B4513" />
-                            </g>
-
-                            <!-- Trees -->
-                            <g opacity="0.4">
-                                <polygon points="100,450 110,420 120,450" fill="#228B22" />
-                                <rect x="108" y="450" width="4" height="15" fill="#8B4513" />
-                                <polygon points="150,480 160,450 170,480" fill="#228B22" />
-                                <rect x="158" y="480" width="4" height="15" fill="#8B4513" />
-                                <polygon points="70,500 80,470 90,500" fill="#228B22" />
-                                <rect x="78" y="500" width="4" height="15" fill="#8B4513" />
-                            </g>
-
-                            <!-- Waves/Water -->
-                            <g opacity="0.3">
-                                <path d="M 40,300 Q 50,295 60,300 T 80,300" stroke="#4682B4" stroke-width="2"
-                                    fill="none" />
-                                <path d="M 40,310 Q 50,305 60,310 T 80,310" stroke="#4682B4" stroke-width="2"
-                                    fill="none" />
-                                <path d="M 280,520 Q 290,515 300,520 T 320,520" stroke="#4682B4" stroke-width="2"
-                                    fill="none" />
-                                <path d="M 280,530 Q 290,525 300,530 T 320,530" stroke="#4682B4" stroke-width="2"
-                                    fill="none" />
-                            </g>
-
-                            <!-- Decorative border -->
-                            <rect x="10" y="10" width="380" height="580" fill="none" stroke="#8B4513" stroke-width="3"
-                                stroke-dasharray="10,5" />
-                        </svg>
-                    </div>
-                    <div class="journey-map-container">
-                        <div id="journey-map"></div>
-                        <svg class="map-overlay-lines" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
-                                    <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#000" stroke-width="2"
-                                        opacity="0.8" />
-                                </pattern>
-                                <pattern id="scratches" width="200" height="200" patternUnits="userSpaceOnUse">
-                                    <line x1="10" y1="20" x2="60" y2="25" stroke="#000" stroke-width="2"
-                                        opacity="0.7" />
-                                    <line x1="100" y1="50" x2="180" y2="48" stroke="#000" stroke-width="1.5"
-                                        opacity="0.6" />
-                                    <line x1="30" y1="120" x2="90" y2="115" stroke="#000" stroke-width="2"
-                                        opacity="0.7" />
-                                    <line x1="140" y1="160" x2="195" y2="165" stroke="#000" stroke-width="1.5"
-                                        opacity="0.6" />
-                                    <line x1="5" y1="180" x2="45" y2="175" stroke="#000" stroke-width="1.5"
-                                        opacity="0.6" />
-                                </pattern>
-                            </defs>
-                            <rect width="100%" height="100%" fill="url(#grid)" />
-                            <rect width="100%" height="100%" fill="url(#scratches)" />
-                        </svg>
-                        <img src="image/pirat.png" alt="Pirate" class="map-pirate-overlay" width="200" height="200"
-                            loading="lazy">
-                    </div>
+            <section class="section" id="activity">
+                <h2 class="section-title">DEVELOPER ACTIVITY</h2>
+                <div class="activity-dashboard">
+                    <article class="card activity-panel" data-github>
+                        <header class="activity-panel-header">
+                            <h3><i class="fab fa-github" aria-hidden="true"></i> GitHub</h3>
+                            <a class="portfolio-link" href="https://github.com/vaibhav-buildz">GitHub profile</a>
+                        </header>
+                        <p class="activity-status" role="status">Loading GitHub activity…</p>
+                        <dl class="activity-metrics"></dl>
+                        <figure class="activity-calendar" hidden>
+                            <div class="activity-calendar-scroll" tabindex="0" aria-label="Scrollable GitHub contribution heatmap">
+                                <div class="activity-months" aria-hidden="true"></div>
+                                <div class="activity-heatmap" aria-hidden="true"></div>
+                            </div>
+                            <div class="activity-calendar-footer">
+                                <figcaption></figcaption>
+                                <div class="activity-legend" aria-hidden="true">
+                                    Less <span class="activity-day" data-level="0"></span><span class="activity-day" data-level="1"></span><span class="activity-day" data-level="2"></span><span class="activity-day" data-level="3"></span><span class="activity-day" data-level="4"></span> More
+                                </div>
+                                <p class="activity-scroll-hint" hidden>Scroll sideways to view earlier months.</p>
+                            </div>
+                        </figure>
+                        <div class="activity-recent" hidden>
+                            <h4>Recent public development activity</h4>
+                            <ul></ul>
+                        </div>
+                    </article>
+                    <article class="card activity-panel" data-leetcode>
+                        <header class="activity-panel-header">
+                            <h3><i class="fas fa-code" aria-hidden="true"></i> LeetCode</h3>
+                            <a class="portfolio-link" href="https://leetcode.com/u/vaibhav-buildz/">LeetCode profile</a>
+                        </header>
+                        <p class="activity-status" role="status">Loading LeetCode activity…</p>
+                        <dl class="activity-metrics"></dl>
+                    </article>
                 </div>
             </section>
 
@@ -483,7 +410,7 @@
                         <div class="footer-nav-compact">
                             <a href="#hero">Home</a>
                             <a href="#about">About</a>
-                            <a href="#experience">Experience</a>
+                            <a href="#activity">Activity</a>
                             <a href="#projects">Projects</a>
                             <a href="#skills">Skills</a>
                             <a href="#certificates">Certificates</a>
@@ -520,7 +447,7 @@
     <div id="mobile-menu" class="mobile-menu" aria-hidden="true" inert>
         <a href="#hero" class="mobile-nav-link">Home</a>
         <a href="#about" class="mobile-nav-link">About</a>
-        <a href="#experience" class="mobile-nav-link">Journey</a>
+        <a href="#activity" class="mobile-nav-link">Activity</a>
         <a href="#projects" class="mobile-nav-link">Projects</a>
         <a href="#skills" class="mobile-nav-link">Skills</a>
         <a href="#certificates" class="mobile-nav-link">Certificates</a>
@@ -528,6 +455,7 @@
     </div>
 
     <script src="portfolio-content.js"></script>
+    <script src="developer-activity.js" defer></script>
     <script>
 
         const aboutHighlights = {
@@ -569,16 +497,6 @@
                 </div>
                 <div class="tech-tags">${skills.map(skill => `<span class="tag">${skill}</span>`).join('')}</div>
             </article>
-        `).join('');
-        document.querySelector('.timeline-list').innerHTML = portfolioProfile.journey.map(entry => `
-            <li class="timeline-item-flat" data-country="India">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-content-flat">
-                    <p class="timeline-date">${entry.period}</p>
-                    <h4 class="timeline-title">${entry.title}</h4>
-                    <p class="timeline-description">${entry.detail.replaceAll('&', '&amp;')}</p>
-                </div>
-            </li>
         `).join('');
         document.querySelector('.contact-grid').innerHTML = portfolioProfile.links.map(([label, url, icon]) => `
             <a href="${url}" class="contact-card"><i class="${icon}" aria-hidden="true"></i><span>${label}</span></a>
@@ -828,83 +746,6 @@
             updateHighlights();
         });
 
-        // Journey Timeline Book Page Effect
-        const journeyTimeline = document.querySelector('.journey-timeline');
-        const journeyTimelineBack = document.querySelector('.journey-timeline-back');
-        const journeyTimelineData = {
-            hasStarted: false,
-            startScroll: 0,
-            pageRange: 200
-        };
-
-        function updateJourneyTimeline() {
-            if (!journeyTimeline || !journeyTimelineBack) return;
-
-            // Only run animation on desktop
-            if (window.innerWidth < 769) return;
-
-            const scrollY = window.scrollY;
-            const windowHeight = window.innerHeight;
-            const rect = journeyTimeline.getBoundingClientRect();
-            const elementTop = rect.top + scrollY;
-
-            const triggerPoint = scrollY + windowHeight * 0.85;
-
-            if (!journeyTimelineData.hasStarted && triggerPoint >= elementTop) {
-                journeyTimelineData.hasStarted = true;
-                journeyTimelineData.startScroll = scrollY;
-            }
-
-            if (journeyTimelineData.hasStarted) {
-                const progress = Math.min(1, Math.max(0, (scrollY - journeyTimelineData.startScroll) / journeyTimelineData.pageRange));
-
-                // Book left page opening - timeline rotates from back to front
-                const rotateY = 180 - (180 * progress); // 180 -> 0
-
-                // Both rotate together
-                journeyTimeline.style.transform = `rotateY(${rotateY}deg)`;
-                journeyTimelineBack.style.transform = `rotateY(${rotateY}deg)`;
-
-                // Switch z-index at 90 degrees
-                if (rotateY > 95) {
-                    // Map is visible (when book is closed)
-                    journeyTimeline.style.zIndex = '1';
-                    journeyTimelineBack.style.zIndex = '100';
-                } else {
-                    // Timeline content is visible (when book is open)
-                    journeyTimeline.style.zIndex = '100';
-                    journeyTimelineBack.style.zIndex = '1';
-                }
-
-                // Animate Pirate Image
-                const pirate = document.querySelector('.map-pirate-overlay');
-                if (pirate) {
-                    const piratePos = -60 + (55 * progress); // Slides up from -60px to -5px
-                    pirate.style.bottom = `${piratePos}px`;
-                    pirate.style.opacity = progress;
-                }
-
-                // Enable scrolling when fully opened
-                if (progress >= 1) {
-                    journeyTimeline.style.overflowY = 'auto';
-                } else {
-                    journeyTimeline.style.overflowY = 'hidden';
-                }
-            } else {
-                // Reset to initial state
-                journeyTimeline.style.transform = 'rotateY(180deg)';
-                journeyTimelineBack.style.transform = 'rotateY(180deg)';
-                journeyTimeline.style.zIndex = '1';
-                journeyTimelineBack.style.zIndex = '100';
-                journeyTimeline.style.overflowY = 'hidden';
-            }
-        }
-
-        window.addEventListener('scroll', updateJourneyTimeline);
-        requestAnimationFrame(() => {
-            updateJourneyTimeline();
-        });
-
         // Theme Toggle
         const themeToggle = document.getElementById('theme-toggle');
         const body = document.body;
@@ -1093,7 +934,7 @@
             });
         }, observerOptions);
 
-        document.querySelectorAll('.section, .timeline-item, .skill-box').forEach(el => {
+        document.querySelectorAll('.section, .skill-box').forEach(el => {
             observer.observe(el);
         });
 
@@ -1174,118 +1015,6 @@
         window.addEventListener('scroll', updateProgressBar);
         window.addEventListener('resize', updateProgressBar);
         updateProgressBar();
-
-        if (typeof L !== 'undefined') {
-            // Journey Map with Leaflet
-            const initialView = { center: [28.4744, 77.5355], zoom: 12 };
-
-            const map = L.map('journey-map', {
-                center: initialView.center,
-                zoom: initialView.zoom,
-                scrollWheelZoom: false,
-                zoomControl: true
-            });
-
-            L.tileLayer('https://watercolormaps.collection.cooperhewitt.org/tile/watercolor/{z}/{x}/{y}.jpg', {
-                attribution: '© Stamen Design, © OpenStreetMap contributors',
-                maxZoom: 16
-            }).addTo(map);
-
-            // Add custom home button control
-            L.Control.Home = L.Control.extend({
-                onAdd: function (map) {
-                    const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-home');
-                    const link = L.DomUtil.create('a', '', container);
-                    link.href = '#';
-                    link.title = 'Reset map view';
-                    link.innerHTML = '<i class="fas fa-home"></i>';
-
-                    L.DomEvent.on(link, 'click', function (e) {
-                        e.preventDefault();
-                        map.setView(initialView.center, initialView.zoom);
-                    });
-
-                    return container;
-                }
-            });
-
-            new L.Control.Home({ position: 'topright' }).addTo(map);
-
-            // Group locations by country
-            const locations = [
-                {
-                    coords: [28.4744, 77.5355],
-                    country: 'India',
-                    companies: [
-                        {
-                            city: 'Greater Noida',
-                            company: 'IEC College of Engineering &amp; Technology',
-                            period: 'Sep 2023 – Present',
-                            role: 'B.Tech in Information Technology'
-                        }
-                    ]
-                }
-            ];
-
-            // Store markers by country
-            const markers = {};
-
-            // Add custom neo-brutalist markers
-            locations.forEach(location => {
-                const isCurrent = location.country === 'India';
-                const markerIcon = L.divIcon({
-                    className: isCurrent ? 'neo-marker neo-marker-current' : 'neo-marker',
-                    html: `
-                        <div class="neo-marker-label ${isCurrent ? 'neo-marker-label-current' : ''}">${location.country}</div>
-                        <div class="neo-marker-pin ${isCurrent ? 'neo-marker-pin-current' : ''}"></div>
-                    `,
-                    iconSize: isCurrent ? [35, 35] : [30, 30],
-                    iconAnchor: isCurrent ? [17.5, 50] : [15, 45],
-                    popupAnchor: [0, isCurrent ? -50 : -45]
-                });
-
-                // Build popup content with all companies for this country
-                let popupContent = `<div class="map-popup">`;
-                popupContent += `<div class="map-popup-country">${location.country}</div>`;
-
-                location.companies.forEach((company, index) => {
-                    if (index > 0) popupContent += `<div class="map-popup-divider"></div>`;
-                    popupContent += `
-                        <div class="map-popup-company">
-                            <strong>${company.company}</strong>
-                            <span>${company.role}</span>
-                            <small>${company.city}</small>
-                            <small>${company.period}</small>
-                        </div>
-                    `;
-                });
-
-                popupContent += `</div>`;
-
-                const marker = L.marker(location.coords, { icon: markerIcon }).addTo(map);
-                marker.bindPopup(popupContent);
-
-                // Store marker by country
-                markers[location.country] = marker;
-            });
-
-            // Add click handlers to timeline items
-            document.querySelectorAll('.timeline-item-flat').forEach(item => {
-                item.addEventListener('click', () => {
-                    const country = item.getAttribute('data-country');
-                    const marker = markers[country];
-                    if (marker) {
-                        map.setView(marker.getLatLng(), 6, {
-                            animate: true,
-                            duration: 1
-                        });
-                        setTimeout(() => {
-                            marker.openPopup();
-                        }, 500);
-                    }
-                });
-            });
-        }
 
     </script>
 </body>

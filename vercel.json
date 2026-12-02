@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "functions": {
+    "api/activity.js": {
+      "maxDuration": 15
+    }
+  }
+}
