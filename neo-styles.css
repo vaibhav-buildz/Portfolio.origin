@@ -2356,15 +2356,6 @@ body[data-theme="dark"] .map-popup-company span {
   margin-bottom: 0;
 }
 
-.profile-about {
-  padding: clamp(1.5rem, 4vw, 3rem);
-}
-
-.profile-about .text {
-  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
-  max-width: 68ch;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .profile-about .highlight::before {
     width: calc(100% + 2px);
@@ -3784,14 +3775,6 @@ main section[id],
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.25rem;
-}
-
-.portfolio-skill-group > h3 {
-  margin-bottom: 1rem;
-}
-
-.portfolio-skill-group + .portfolio-skill-group {
-  margin-top: 2rem;
 }
 
 .portfolio-project-grid {

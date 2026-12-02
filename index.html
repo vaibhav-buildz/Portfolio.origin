@@ -458,7 +458,7 @@
             <section class="section" id="skills">
                 <h2 class="section-title">SKILLS</h2>
 
-                <div class="portfolio-skill-groups"></div>
+                <div class="skills-grid-modern"></div>
             </section>
 
             <section class="section" id="certificates">
@@ -555,27 +555,20 @@
         }
         const skillIcons = {
             Languages: 'fas fa-code',
-            'Web Application Stack': 'fas fa-layer-group',
+            'Full Stack': 'fas fa-layer-group',
             'Core CS': 'fas fa-laptop-code',
             'Tools & Cloud': 'fas fa-tools',
             'Cybersecurity Fundamentals': 'fas fa-shield-alt',
             'Secure Development': 'fas fa-lock',
         };
-        document.querySelector('.portfolio-skill-groups').innerHTML = Object.entries(portfolioProfile.skills).map(([group, categories]) => `
-            <section class="portfolio-skill-group">
-                <h3>${group}</h3>
-                <div class="skills-grid-modern">
-                    ${Object.entries(categories).map(([category, skills]) => `
+        document.querySelector('.skills-grid-modern').innerHTML = Object.entries(portfolioProfile.skills).map(([category, skills]) => `
             <article class="skill-box">
                 <div class="skill-box-header">
                     <i class="${skillIcons[category]} skill-icon-large" aria-hidden="true"></i>
-                    <h4 class="skill-box-title">${category.replaceAll('&', '&amp;')}</h4>
+                    <h3 class="skill-box-title">${category.replaceAll('&', '&amp;')}</h3>
                 </div>
                 <div class="tech-tags">${skills.map(skill => `<span class="tag">${skill}</span>`).join('')}</div>
             </article>
-        `).join('')}
-                </div>
-            </section>
         `).join('');
         document.querySelector('.timeline-list').innerHTML = portfolioProfile.journey.map(entry => `
             <li class="timeline-item-flat" data-country="India">
