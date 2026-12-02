@@ -3311,12 +3311,15 @@ main section[id],
   margin-top: 1rem;
 }
 
-.activity-calendar-scroll { overflow-x: auto; }
+.activity-calendar-scroll {
+  container-type: inline-size;
+  overflow-x: auto;
+}
 .activity-scroll-hint { margin-top: 0.4rem; font-size: 0.8rem; }
 
 .activity-months,
 .activity-heatmap {
-  --activity-cell: clamp(6px, .5vw, 8px);
+  --activity-cell: clamp(4.5px, (100cqi - 104px) / 53, 8px);
   display: grid;
   grid-template-columns: repeat(53, var(--activity-cell));
   gap: 2px;
@@ -3327,6 +3330,13 @@ main section[id],
   min-height: 1.5rem;
   font-size: 0.75rem;
 }
+
+.activity-months span {
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.activity-months .is-clipped { visibility: hidden; }
 
 .activity-heatmap { grid-template-rows: repeat(7, var(--activity-cell)); }
 .activity-day {
@@ -3446,12 +3456,21 @@ main section[id],
 }
 
 @media (min-width: 901px) and (max-width: 1150px) {
-  .activity-metrics .activity-metric-rank { font-size: .8rem; }
+  [data-leetcode] .activity-summary:has(.activity-solved:not([hidden])) {
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  }
+  .activity-solved-ring { width: min(100%, 6.25rem); }
+  .activity-difficulties { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .activity-difficulties button { justify-content: start; min-height: 23px; }
+  .activity-difficulties button strong { margin-left: auto; }
+  .activity-metrics .activity-metric-rank { font-size: .75rem; }
 }
 
 @media (max-width: 480px) {
   #activity .section-title { font-size: clamp(1rem, 5.2vw, 1.25rem); }
   .activity-calendar-footer { grid-template-columns: minmax(0, 1fr); }
+  .activity-months,
+  .activity-heatmap { --activity-cell: 6px; }
 }
 
 @media (max-width: 360px) {

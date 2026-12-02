@@ -62,10 +62,21 @@ if (activityDashboard) {
     panel.querySelector("figcaption").textContent =
       `${number.format(total)} ${unit} from ${date.format(new Date(days[0].date))} to ${date.format(new Date(days.at(-1).date))}.`;
     provider.querySelector("[data-activity-calendar]").append(panel);
-    if (scrollArea.scrollWidth > scrollArea.clientWidth) {
-      scrollArea.scrollLeft = scrollArea.scrollWidth;
-      panel.querySelector(".activity-scroll-hint").hidden = false;
+
+    const hint = panel.querySelector(".activity-scroll-hint");
+    function updateVisibleMonths() {
+      const bounds = scrollArea.getBoundingClientRect();
+      hint.hidden = scrollArea.scrollWidth <= scrollArea.clientWidth;
+      for (const label of months.children) {
+        const rect = label.getBoundingClientRect();
+        label.classList.toggle("is-clipped", rect.left < bounds.left - 1 || rect.right > bounds.right + 1);
+      }
     }
+    scrollArea.scrollLeft = scrollArea.scrollWidth;
+    scrollArea.addEventListener("scroll", updateVisibleMonths, { passive: true });
+    new ResizeObserver(updateVisibleMonths).observe(scrollArea);
+    document.fonts.ready.then(updateVisibleMonths);
+    updateVisibleMonths();
   }
 
   function renderRecent(provider, events, emptyMessage) {
