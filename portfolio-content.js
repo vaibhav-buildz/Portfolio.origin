@@ -1,40 +1,52 @@
 /* Copyright (c) 2026 Vaibhav Yadav - All Rights Reserved */
 const portfolioProjects = [
   {
+    title: "CloudPilot",
+    layout: "featured",
+    repo: "https://github.com/vaibhav-buildz/cloudpilot",
+    subtitle: "Final-year project · Predictive resource allocation",
+    url: "https://cloudpilot-orcin.vercel.app/",
+    period: "2026 – Present",
+    status: "In development",
+    description: "A research workspace for comparing CPU and memory allocation policies on simulated cloud workloads and uploaded datasets.",
+    technologies: ["Python", "FastAPI", "Supabase", "Machine Learning", "Cloud Computing"],
+    preview: { file: "cloudpilot.jpg", width: 1440, height: 900, alt: "CloudPilot research overview with benchmark metrics and an allocation performance chart" },
+  },
+  {
     title: "Techmon",
+    layout: "vertical",
     repo: "https://github.com/vaibhav-buildz/techmon",
     subtitle: "Social platform for tech students",
     period: "2026",
-    description: "Built and deployed a social platform with profiles, posts, stories, and content discovery. Added real-time messaging and notifications with Supabase Realtime, plus search, a job board, and reporting tools.",
+    status: "Live",
+    description: "A social platform for tech students to share projects, discover posts, and connect through real-time messaging.",
     technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     url: "https://techmon-beta.vercel.app/",
+    preview: { file: "techmon.jpg", width: 860, height: 680, alt: "Techmon’s public landing page with its sign-up and log-in options" },
   },
   {
     title: "FormSetu",
+    layout: "horizontal",
     repo: "https://github.com/vaibhav-buildz/formsetu",
     subtitle: "AI-powered form builder",
     period: "2026 – Present",
-    description: "Building a platform to create, manage, validate, and distribute forms. Integrated the Gemini API into form workflows and used Supabase to store application data.",
+    status: "In development",
+    description: "An AI-powered workspace for creating, validating, and distributing forms, built with Gemini and Supabase.",
     technologies: ["Next.js", "React", "Supabase", "Gemini API"],
     url: "https://formsetu-tau.vercel.app/",
-  },
-  {
-    title: "CloudPilot",
-    repo: "https://github.com/vaibhav-buildz/cloudpilot",
-    subtitle: "Predictive Resource Allocation in Cloud Computing",
-    url: "https://cloudpilot-orcin.vercel.app/",
-    period: "2026 – Present",
-    description: "Developing a system that forecasts CPU and memory demand from historical workloads to inform scaling decisions for cloud servers, virtual machines, and containers.",
-    technologies: ["Machine Learning", "Cloud Computing"],
+    preview: { file: "formsetu.jpg", width: 740, height: 495, alt: "FormSetu’s form editor with a question-type palette and editable question cards" },
   },
   {
     title: "Blazion",
+    layout: "horizontal",
     repo: "https://github.com/vaibhav-buildz/Blazion_io",
     subtitle: "Product ecosystem website",
     period: "2025",
-    description: "Built a multi-page product website with responsive navigation, canvas particles, parallax, and reusable scroll effects. Used a lightweight Node.js static server and automated theme tooling.",
+    status: "Live",
+    description: "An interactive product website with responsive navigation, canvas particles, parallax, and reusable scroll effects.",
     technologies: ["HTML5", "CSS3", "JavaScript", "Node.js"],
     url: "https://blazion-io.vercel.app/",
+    preview: { file: "blazion.jpg", width: 600, height: 680, alt: "Blazion’s public product ecosystem website" },
   },
 ];
 
@@ -80,8 +92,8 @@ const portfolioProfile = {
   ],
 };
 
-function projectLinks(project, className) {
-  return [[project.url, "Live site"], [project.repo, "GitHub repository"]]
+function projectLinks(project, className, [demoLabel, repoLabel] = ["Live site", "GitHub repository"]) {
+  return [[project.url, demoLabel], [project.repo, repoLabel]]
     .filter(([url]) => url)
     .map(([url, label]) => '<a class="' + className + '" href="' + url +
       '" target="_blank" rel="noopener noreferrer" aria-label="' + label + ' for ' +

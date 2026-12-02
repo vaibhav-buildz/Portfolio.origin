@@ -56,13 +56,13 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
     <!-- Preload critical resources -->
-    <link rel="preload" href="neo-styles.css?v=6" as="style">
+    <link rel="preload" href="neo-styles.css?v=7" as="style">
     <link rel="preload"
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@400;700&display=swap"
         as="style">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="neo-styles.css?v=6">
+    <link rel="stylesheet" href="neo-styles.css?v=7">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css?v=1"
         media="print" onload="this.media='all'">
     <noscript>
@@ -414,7 +414,7 @@
 
             <section class="section" id="projects">
                 <h2 class="section-title">PROJECTS</h2>
-                <div class="portfolio-project-grid"></div>
+                <div class="project-bento"></div>
             </section>
 
             <section class="section" id="certificates">
@@ -556,14 +556,28 @@
         document.querySelector('.contact-grid').innerHTML = portfolioProfile.links.map(([label, url, icon]) => `
             <a href="${url}" class="contact-card"><i class="${icon}" aria-hidden="true"></i><span>${label}</span></a>
         `).join('');
-        document.querySelector('.portfolio-project-grid').innerHTML = portfolioProjects.map(project => `
-            <article class="card portfolio-project">
-                <p class="portfolio-meta">${project.period}</p>
-                <h3>${project.title}</h3>
-                ${project.subtitle ? `<p class="project-subtitle">${project.subtitle}</p>` : ''}
-                <p>${project.description}</p>
-                <div class="tech-tags">${project.technologies.map(technology => `<span class="tag">${technology}</span>`).join('')}</div>
-                <div class="portfolio-project-links">${projectLinks(project, "portfolio-link")}</div>
+        document.querySelector('.project-bento').innerHTML = portfolioProjects.map((project, index) => `
+            <article class="project-bento-card" data-layout="${project.layout}" aria-labelledby="project-title-${index}">
+                <div class="project-bento-preview">
+                    <img src="image/projects/${project.preview.file}" width="${project.preview.width}" height="${project.preview.height}"
+                        alt="${project.preview.alt}" loading="lazy" decoding="async">
+                </div>
+                <div class="project-bento-body">
+                    <div class="project-bento-meta">
+                        <span class="project-bento-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+                        <span class="project-bento-status">${project.status}</span>
+                        <span class="project-bento-period">${project.period}</span>
+                    </div>
+                    <div>
+                        <h3 id="project-title-${index}">${project.title}</h3>
+                        <p class="project-bento-subtitle">${project.subtitle}</p>
+                    </div>
+                    <p class="project-bento-description">${project.description}</p>
+                    <ul class="project-bento-stack" aria-label="Technology stack">
+                        ${project.technologies.map(technology => `<li>${technology}</li>`).join('')}
+                    </ul>
+                    <div class="project-bento-links">${projectLinks(project, "project-bento-link", ["Live Demo", "GitHub"])}</div>
+                </div>
             </article>
         `).join('');
 
